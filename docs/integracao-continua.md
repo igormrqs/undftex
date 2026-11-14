@@ -17,6 +17,8 @@ que alterem contratos devem ser investigadas, não contornadas com tetos de avis
 | F01 | 35 casos de nomes e metadados da folha de rosto |
 | F02 | Inclusões positivas e negativas, caminho/espaços/ordem, erro obrigatório com e sem halt, propagação pelo verificador e input de artigo |
 | F04 | Sete resultados de medição pré-textual, contadores, notas, AUX/BCF, artigo/TCC e avisos/bloqueio de tamanho; grupo próprio no resumo |
+| F05 | Cinco PDFs instrumentados nos dois perfis e wrappers, com fontes/ênfases/posições extraídas e filete medido no raster |
+| F07 persistente | Vinte provas de proveniência, reexecução, preservação em falha, concorrência e recuperação, além dos sete negativos originais |
 | Compatibilidade | Nove tipos originalmente herdados; compilar não certifica padronização universal |
 | Auditoria | 32 casos originais e dois documentos mínimos, com asserções dos contratos atuais e limites preservados |
 | Corpus | Onze bases reais isoladas por refsection, 35 ocorrências de registros; chaves no BBL e títulos/notas materiais no PDF |
@@ -38,7 +40,7 @@ suas pendências editoriais. As bases do corpus não são corrigidas por inferê
 ## Reproduzir
 
 Em checkout sem diretórios de saída anteriores, com PowerShell 7, LuaLaTeX,
-BibLaTeX/Biber compatíveis, Poppler (`pdftotext`, `pdftohtml`, `pdfinfo`), Git
+BibLaTeX/Biber compatíveis, Poppler (`pdftotext`, `pdftohtml`, `pdftoppm`, `pdfinfo`), Git
 e Python 3 disponíveis:
 
 ```powershell
@@ -52,7 +54,7 @@ existentes. Não as apaga automaticamente. Use outro checkout para repetir a
 validação integral preservando evidências anteriores. Isso impede que PDFs ou
 logs antigos sejam usados como prova de uma execução atual.
 
-O mesmo preflight recusa `build/f04` anterior. Os testes de
+O mesmo preflight recusa `build/f04` e `build/f05` anteriores. Os testes de
 [medição F04](verificacao-medicao-f04.md) geram fontes e produtos somente nessa
 área, com resultados em `build/ci/f04.json`; integram a entrada integral e os
 diagnósticos preservados no workflow.
@@ -70,8 +72,11 @@ identifica documentos efetivamente produzidos, suítes, cenários avaliados,
 aprovados/reprovados e a condição integral/parcial. Saídas esperadas vazias,
 fixtures ausentes, contagens divergentes e erros nativos interrompem a execução.
 Mesmo em erro, registra os documentos não compilados, suítes não avaliadas e a
-causa. Execuções parciais usam `build/perfis/resumo-parcial.json`, preservando o
-resumo da execução integral; o teste negativo de F02 também segue essa regra.
+causa. A geração aprovada contém o resumo da seleção atual em `resumo.json`
+ou `resumo-parcial.json`. Uma seleção parcial bem-sucedida remove o resumo
+integral anterior da nova geração para evitar atribuir-lhe os resultados antigos.
+Uma falha preserva a geração pública inteira e grava `build/perfis-falha.json`,
+com os logs em `build/perfis-etapa-UUID/`; F02 também exercita essa regra.
 Um BBL vazio é aceito somente para documento cujo BCF não contenha nenhuma
 citação; os quatro controles sem citações da regressão exercitam essa exceção.
 
@@ -82,8 +87,11 @@ uma seleção que colida com um controle automático. O cadastro integral recebe
 mesma validação. A rejeição informa os caminhos conflitantes e preserva produtos
 e resumos anteriores, sem criar `build/perfis` quando ausente. Sete injeções F07
 verificam esses contratos, incluindo sentinelas de compilador e hashes dos produtos.
-O layout das saídas permanece igual. Esta verificação não oferece isolamento entre
-execuções concorrentes no mesmo checkout; use checkouts separados.
+Os caminhos públicos dos produtos permanecem em `build/perfis/`. A
+[proveniência persistente](verificacao-f05-f07.md) impede que outra origem use
+o mesmo nome entre chamadas. O bloqueio exclusivo `build/perfis.lock` cobre
+preflight, compilação e troca da geração. Chamadas concorrentes são recusadas
+imediatamente. O arquivo de bloqueio permanece após a liberação pelo processo.
 
 ## Diretorios auxiliares de capitulos
 

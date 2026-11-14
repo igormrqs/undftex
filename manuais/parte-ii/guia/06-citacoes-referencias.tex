@@ -87,8 +87,9 @@ Biber como uma data completa. \texttt{origdate} descreve a obra original,
 \texttt{date} descreve a edição citada e \texttt{urldate} registra o acesso.
 Nem a data original nem a de acesso substituem automaticamente a publicação.
 
-Anos incertos ou aproximados podem ser informados com a sintaxe EDTF
-\texttt{date=\{2024?\}} ou \texttt{date=\{2024\string~\}}, respectivamente.
+Para anos incertos ou aproximados, use a sintaxe EDTF. Informe
+\texttt{date=\{2024?\}} para um ano incerto e
+\texttt{date=\{2024\string~\}} para um ano aproximado.
 O modelo preserva os qualificadores; não os deduz. Sem ano de publicação
 válido, o PDF mostra o marcador de diagnóstico \texttt{[s. d.]} e o log
 solicita ano identificado ou inferido a partir da fonte. Esse marcador não
@@ -164,8 +165,8 @@ citado. Os campos próprios da parte prevalecem sobre a herança.
 
 \subsection*{Títulos de artigos e periódicos}
 
-Em artigos, \texttt{title}/\texttt{subtitle} identificam o artigo e
-\texttt{journaltitle}/\texttt{journalsubtitle} identificam o periódico.
+Em artigos, \texttt{title} e \texttt{subtitle} identificam o artigo.
+Os campos \texttt{journaltitle} e \texttt{journalsubtitle} identificam o periódico.
 O subtítulo do periódico, quando existente, aparece após dois-pontos,
 conforme a NBR 6023:2025, seções 7.7.5 e 7.7.6. Esses campos também podem
 ser fornecidos por \texttt{crossref} ou \texttt{xdata}.
@@ -265,8 +266,9 @@ O suporte, como \texttt{E-book}, pode ser informado em \texttt{howpublished}.
 Identificadores de repositório usam os campos nativos \texttt{eprint},
 \texttt{eprinttype} e, quando aplicável, \texttt{eprintclass}.
 
-Para consulta online, registre o endereço em \texttt{url} e a data real em
-\mbox{\texttt{urldate=\{AAAA-MM-DD\}}}. A disponibilidade e o acesso seguem a seção
+Para consulta online, registre o endereço em \texttt{url}.
+Informe a data real de acesso em \mbox{\texttt{urldate=\{AAAA-MM-DD\}}}.
+A disponibilidade e o acesso seguem a seção
 6.6 da NBR 6023:2025. O DOI não comprova que a consulta foi online; não cria
 automaticamente uma URL de consulta nem uma data de acesso.
 

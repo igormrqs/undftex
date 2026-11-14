@@ -56,6 +56,16 @@
 % ----------------------------------------------------
 \newcommand{\notarodape}[1]{\footnote{#1}}
 
+% NBR 14724:2024, 5.2.1: filete de 5 cm e continuacoes alinhadas ao texto.
+\renewcommand{\footnoterule}{\kern-3pt\hrule width 5cm\kern2.6pt}
+\makeatletter
+\renewcommand{\@makefntext}[1]{%
+  \setlength{\parindent}{0pt}%
+  \setlength{\leftskip}{1.8em}%
+  \noindent\llap{\@makefnmark\enspace}#1%
+}
+\makeatother
+
 % ----------------------------------------------------
 % Paginação textual e pós-textual
 % ----------------------------------------------------

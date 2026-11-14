@@ -15,6 +15,7 @@
 - [Perfis de TCC e limites do artigo](perfis-tcc.md).
 - [Relatórios de Projeto Aplicado e projeto externo](relatorios-de-projetos.md).
 - [Repositório único e branches de trabalho](publicacao-repositorios.md).
+- [Estabilização, pendências e preparação da integração](estabilizacao.md).
 - [Contribuição](../CONTRIBUTING.md), [histórico](../CHANGELOG.md) e [manifesto](../MANIFEST.md).
 
 Execute `scripts/verificar-organizacao.ps1` para conferir destinos dos links

@@ -5,13 +5,13 @@ $ErrorActionPreference = 'Stop'
 Push-Location (Split-Path $PSScriptRoot -Parent)
 $resumo = [ordered]@{ completo = $false; grupos = @(); perfis = $null; erro = $null; naoExecutados = @() }
 $perfisIniciados = $false
-$grupos = @('perfis', 'F01-F02', 'F04', 'controles', 'manuais', 'artefato-projeto', 'organizacao', 'infraestrutura')
+$grupos = @('perfis', 'F01-F02', 'F04', 'F05', 'controles', 'manuais', 'artefato-projeto', 'organizacao', 'infraestrutura')
 try {
-    foreach ($ferramenta in (@('lualatex', 'biber', 'pdftotext', 'pdftohtml', 'pdfinfo', 'pwsh', 'git') + @($Python))) {
+    foreach ($ferramenta in (@('lualatex', 'biber', 'pdftotext', 'pdftohtml', 'pdftoppm', 'pdfinfo', 'pwsh', 'git') + @($Python))) {
         if (-not (Get-Command $ferramenta -ErrorAction SilentlyContinue)) { throw "Ferramenta obrigatoria ausente: $ferramenta" }
     }
     # Recusa resultados anteriores em vez de apagar dados locais ou aceita-los.
-    foreach ($pasta in 'build/perfis', 'build/integridade', 'build/controles-ci', 'build/f04', 'manuais/parte-i/build', 'manuais/parte-ii/build', 'manuais/build') {
+    foreach ($pasta in 'build/perfis', 'build/perfis-anterior', 'build/perfis-falha.json', 'build/integridade', 'build/controles-ci', 'build/f04', 'build/f05', 'manuais/parte-i/build', 'manuais/parte-ii/build', 'manuais/build') {
         if (Test-Path -LiteralPath $pasta) { throw "Saidas anteriores presentes: $pasta. Execute em checkout limpo." }
     }
     New-Item -ItemType Directory -Force -Path build/ci | Out-Null
@@ -31,6 +31,8 @@ try {
     $resumo.grupos += 'F01-F02'
     & "$PSScriptRoot/verificar-medicao.ps1"
     $resumo.grupos += 'F04'
+    & "$PSScriptRoot/verificar-tipografia.ps1" -Python $Python
+    $resumo.grupos += 'F05'
     foreach ($documento in $contrato.complementares) {
         Compilar-Regressao $documento 'build/controles-ci'
         $nome = [System.IO.Path]::GetFileNameWithoutExtension($documento)
@@ -63,6 +65,7 @@ try {
     $resumo.grupos += 'organizacao'
     & "$PSScriptRoot/verificar-infraestrutura-ci.ps1"
     & "$PSScriptRoot/verificar-auxiliares-ci.ps1"
+    & "$PSScriptRoot/verificar-colisoes-perfis.ps1"
     $resumo.grupos += 'infraestrutura'
     $resumo.completo = $true
 } catch {
@@ -71,6 +74,9 @@ try {
 } finally {
     if ($perfisIniciados -and -not $resumo.perfis -and (Test-Path -LiteralPath build/perfis/resumo.json)) {
         $resumo.perfis = Get-Content build/perfis/resumo.json -Raw -Encoding utf8 | ConvertFrom-Json
+    }
+    if ($perfisIniciados -and -not $resumo.perfis -and (Test-Path -LiteralPath build/perfis-falha.json)) {
+        $resumo.perfis = Get-Content build/perfis-falha.json -Raw -Encoding utf8 | ConvertFrom-Json
     }
     $resumo.naoExecutados = @($grupos | Where-Object { $_ -notin $resumo.grupos })
     New-Item -ItemType Directory -Force -Path build/ci | Out-Null

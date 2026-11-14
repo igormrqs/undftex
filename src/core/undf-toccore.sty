@@ -21,7 +21,9 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{src/core/undf-toccore}[2026/01/01 UnDF-TeX toc core]
 
+% Preserve as listas do tocloft e defina o sumario depois dos dois pacotes.
 \RequirePackage{titletoc}
+\RequirePackage{tocloft}
 
 % ----------------------------------------------------
 % Margem comum do sumário
@@ -32,14 +34,14 @@
 % Sumário
 % ----------------------------------------------------
 \titlecontents{chapter}
-  [0em]
+  [2.3em]
   {\bfseries}
   {\contentslabel{2.3em}}
   {}
   {\hfill\contentspage}
 
 \titlecontents{section}
-  [2.3em]
+  [2.8em]
   {\bfseries}
   {\contentslabel{2.8em}}
   {}
@@ -47,21 +49,21 @@
 
 \titlecontents{subsection}
   [5.1em]
-  {\normalfont}
+  {\normalfont\bfseries}
   {\contentslabel{3.3em}}
   {}
   {\hfill\contentspage}
 
 \titlecontents{subsubsection}
   [8.4em]
-  {\normalfont}
+  {\normalfont\bfseries\itshape}
   {\contentslabel{3.8em}}
   {}
   {\hfill\contentspage}
 
 \titlecontents{paragraph}
-  [12.2em]
-  {\itshape}
-  {\contentslabel{4.2em}}
+  [13.2em]
+  {\normalfont\bfseries\itshape}
+  {\contentslabel{5.2em}}
   {}
   {\hfill\contentspage}

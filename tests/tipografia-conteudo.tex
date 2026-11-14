@@ -1,0 +1,70 @@
+% Sentinelas compartilhadas pelos dois perfis e pelos wrappers reais.
+\makeatletter
+\ifundfartigo
+  \section{FcincoPrimaria}\label{f05:titulo}
+  \subsection{FcincoSecundaria}
+  \subsubsection{FcincoTerciaria}
+\else
+  \chapter{FcincoPrimaria}\label{f05:titulo}
+  \section{FcincoSecundaria}
+  \subsection{FcincoTerciaria}
+  \subsubsection{FcincoQuaternaria}
+  \paragraph{FcincoQuinaria}
+\fi
+\makeatother
+FcincoCorpo. Referencia cruzada ao titulo \ref{f05:titulo}.
+\notarodape{FcincoNota explicativa suficientemente longa para ocupar diversas linhas e verificar o alinhamento de toda a continuacao sob a primeira letra do texto, preservando o destaque do expoente e o tamanho institucional. A numeracao deve permanecer correta durante a composicao e a leitura do documento.
+
+FcincoParagrafo adicional da mesma nota, com alinhamento preservado.}
+\begin{citacaolonga}[7]{f05}
+FcincoCitacao longa composta com a fonte institucional de dez pontos, recuo de quatro centimetros e espacamento simples. O texto sintetico serve para conferir o PDF efetivamente gerado e sua apresentacao, incluindo a continuidade entre linhas, a identidade da citacao e a ausencia de efeitos sobre as demais partes do documento. Esta extensao permite exercitar varias linhas de citacao nos dois perfis.
+\end{citacaolonga}
+\begin{figure}[H]
+  \caption{FcincoLegenda}\label{f05:figura}
+  \centering\rule{4cm}{1cm}
+  \undffonte{FcincoFonte}
+\end{figure}
+\begin{table}[H]
+  \caption{FcincoTabela}
+  \centering\begin{tabular}{ll}Coluna A & Coluna B\\valor & valor\end{tabular}
+  \undffonte{FcincoFonteTabela}
+\end{table}
+FcincoFim. Figura \ref{f05:figura}, citacao \cite{f05}.
+% Exercita tambem os prefixos das listas, compartilhadas com o sumario.
+\listadeilustracoes
+\listadetabelas
+
+% A identidade Hyperref exclusiva permite exercitar numeros sinteticos sem
+% reutilizar destinos dos capitulos anteriores dos wrappers reais.
+\makeatletter
+\ifundfartigo\else
+  \renewcommand{\theHchapter}{f05titulo.\arabic{chapter}}
+  \setcounter{chapter}{0}
+  \chapter{FcincoCurto Título curto}\label{f05:curto}
+  FcincoTextoCurto. Referência \ref{f05:curto}, página \pageref{f05:curto}.
+
+  \chapter{FcincoDuas Procedimentos metodológicos para avaliação da integridade documental}\label{f05:duas}
+  FcincoTextoDuas. Referência \ref{f05:duas}, página \pageref{f05:duas}.
+  \section{FcincoControle Avaliação da integridade documental e da consistência dos artefatos acadêmicos em diferentes modalidades de trabalhos de conclusão de curso}\label{f05:controle}
+  FcincoTextoControle. Referência \ref{f05:controle}, página \pageref{f05:controle}.
+
+  \chapter{FcincoQuatro Metodologia de avaliação da integridade documental e da consistência dos artefatos acadêmicos em diferentes modalidades de trabalhos de conclusão de curso, com rastreabilidade, interoperabilidade e comunicação técnico-científica}\label{f05:quatro}
+  FcincoTextoQuatro. Referência \ref{f05:quatro}, página \pageref{f05:quatro}.
+
+  \setcounter{chapter}{9}
+  \chapter{FcincoDez Metodologia de avaliação da integridade documental e da consistência dos artefatos acadêmicos em diferentes modalidades de trabalhos de conclusão de curso, com rastreabilidade, interoperabilidade e comunicação técnico-científica}\label{f05:dez}
+  FcincoTextoDez. Referência \ref{f05:dez}, página \pageref{f05:dez}.
+
+  \setcounter{chapter}{99}
+  \chapter{FcincoCem Metodologia de avaliação da integridade documental e da consistência dos artefatos acadêmicos em diferentes modalidades de trabalhos de conclusão de curso, com rastreabilidade, interoperabilidade e comunicação técnico-científica}\label{f05:cem}
+  FcincoTextoCem. Referência \ref{f05:cem}, página \pageref{f05:cem}.
+  FcincoNumeroAntes \thechapter.
+
+  \chapter*{FcincoSemNumero Capítulo sem numeração}
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\MakeTextUppercase{FcincoSemNumero Capítulo sem numeração}}
+  \label{f05:semnumero}
+  FcincoTextoSemNumero. Página \pageref{f05:semnumero}.
+  FcincoNumeroDepois \thechapter.
+\fi
+\makeatother

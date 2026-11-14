@@ -45,7 +45,7 @@
 % ----------------------------------------------------
 % Compatibilidade com undf-headings.sty
 % ----------------------------------------------------
-\newcommand{\undf@sectioningfont}{\normalfont\bfseries\Large}
+\newcommand{\undf@sectioningfont}{\normalfont\normalsize\bfseries}
 \newcommand{\undf@sectioningtitle}[1]{\MakeTextUppercase{#1}}
 \newcommand{\undf@sectioningafterskip}{\the\undf@titlesep}
 
@@ -62,9 +62,10 @@
    \raggedright
    \normalfont
    \bfseries
-   \Large
+   \normalsize
    \ifnum\c@secnumdepth>\m@ne
-     \thechapter\space \MakeTextUppercase{#1}\par\nobreak
+     \@hangfrom{\thechapter\space}%
+       {\MakeTextUppercase{#1}\par}\nobreak
    \else
      \MakeTextUppercase{#1}\par\nobreak
    \fi
@@ -83,7 +84,7 @@
    \centering
    \normalfont
    \bfseries
-   \Large
+   \normalsize
    \MakeTextUppercase{#1}\par\nobreak
    \vskip\undf@titlesep
   }%
@@ -117,7 +118,7 @@
   \@startsection{paragraph}{4}{\z@}%
     {\undf@lowtitlesep}%
     {\undf@lowtitleafterskip}%
-    {\normalfont\itshape}%
+    {\normalfont\bfseries\itshape}%
 }
 
 \makeatother

@@ -49,6 +49,15 @@ jobs:
           if-no-files-found: error
           path: |
             build/ci/
+            build/f05/*-resultado.json
+            build/f05/*.log
+            build/f05/*.xml
+            build/f05/*-bbox.html
+            build/f05/*-nota.ppm
+            build/perfis-falha.json
+            build/perfis-etapa-*/*.log
+            build/perfis-etapa-*/*-passagem-*.txt
+            build/perfis-etapa-*/resumo*.json
             build/f04/*.log
             build/f04/*-biber.txt
             build/f04/*-saida.txt

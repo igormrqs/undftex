@@ -6,6 +6,19 @@ O formato segue uma adaptação simples do Keep a Changelog, em português.
 
 ## [Não lançado]
 
+### Corrigido — fechamento editorial da estabilização
+
+- Três parágrafos da Parte II reformulados para acomodar código inline dentro da mancha, preservando exemplos EDTF, campos de títulos e data de acesso.
+- Data de publicação original da LDB completada nas duas bases de uso com procedência na Câmara dos Deputados. A fixture histórica e os diagnósticos bibliográficos permanecem preservados.
+- Contratos F01–F07, pendências bibliográficas e institucionais e procedimento de preparação da integração consolidados em `docs/estabilizacao.md`.
+
+### Corrigido — F05 e F07 persistente
+
+- Continuações de títulos primários numerados alinhadas à primeira letra por recuo pendente medido a partir do indicativo. A prova F05 verifica geometricamente títulos curtos e multilinha, números de um a três dígitos, controles secundários e sem número, sumário e destinos nos fluxos monográficos.
+- Títulos primários de 12 pt, citações longas e captions de 10 pt, sumário com as ênfases do corpo e notas com filete de 5 cm e continuação alinhada. Cinco provas de PDF cobrem os dois perfis e os wrappers de relatórios.
+- Proveniência persistente, bloqueio entre processos e compilação em staging protegem os produtos de perfis entre chamadas. Origens homônimas distintas e saídas legadas sem proveniência são recusadas. Falhas preservam a geração anterior, com recuperação de troca interrompida.
+- Vinte provas adicionais F07 e o grupo F05 integram o CI, preservando os 604 cenários, 22 suítes, 46 documentos e os controles anteriores. Critérios e limites em `docs/verificacao-f05-f07.md`.
+
 ### Corrigido — F04
 
 - A medição de conteúdo pré-textual restaura os contadores registrados pelo LaTeX, incluindo notas e destinos Hyperref, e não registra citações descartadas como impressas ou consultadas.
