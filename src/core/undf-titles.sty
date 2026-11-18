@@ -23,11 +23,12 @@
 
 \RequirePackage{etoolbox}
 \RequirePackage{textcase}
+\RequirePackage{xparse}
 
 \makeatletter
 
 % ----------------------------------------------------
-% Profundidade de numeração e do sumário
+% Profundidade de numeração e do sumário (até seção quinária)
 % ----------------------------------------------------
 \setcounter{secnumdepth}{4}
 \setcounter{tocdepth}{4}
@@ -50,10 +51,7 @@
 \newcommand{\undf@sectioningafterskip}{\the\undf@titlesep}
 
 % ----------------------------------------------------
-% Seção primária
-% ----------------------------------------------------
-% Saída institucional:
-% 1 INTRODUÇÃO
+% Seção primária (1 CAIXA ALTA NEGRITO)
 % sem expor a palavra "Capítulo"
 % ----------------------------------------------------
 \def\@makechapterhead#1{%
@@ -76,7 +74,8 @@
 \patchcmd{\@chapter}
   {\protect\numberline{\thechapter}#1}
   {\protect\numberline{\thechapter}\MakeTextUppercase{#1}}
-  {}{}
+  {}
+  {\PackageError{undf-titles}{Falha ao aplicar caixa alta em \@chapter}{Verifique compatibilidade da classe report.}}
 
 \def\@makeschapterhead#1{%
   \vspace*{0pt}%
@@ -91,34 +90,48 @@
 }
 
 % ----------------------------------------------------
-% Seções secundárias a quinárias
+% Seções secundárias a quinárias (NBR 6024:2012):
+% 1.1 CAIXA ALTA (sem negrito)
+% 1.1.1 Negrito
+% 1.1.1.1 Negrito + itálico
+% 1.1.1.1.1 Itálico (sem negrito)
 % ----------------------------------------------------
-\renewcommand\section{%
+\newcommand{\undf@orig@section}{%
   \@startsection{section}{1}{\z@}%
     {\undf@titlesep}%
     {\undf@titlesep}%
-    {\normalfont\bfseries}%
+    {\normalfont\normalsize}%
+}
+
+\RenewDocumentCommand{\section}{s o m}{%
+  \IfBooleanTF{#1}
+    {\undf@orig@section*{\MakeTextUppercase{#3}}}
+    {%
+      \IfNoValueTF{#2}
+        {\undf@orig@section[\MakeTextUppercase{#3}]{\MakeTextUppercase{#3}}}
+        {\undf@orig@section[\MakeTextUppercase{#2}]{\MakeTextUppercase{#3}}}%
+    }%
 }
 
 \renewcommand\subsection{%
   \@startsection{subsection}{2}{\z@}%
     {\undf@titlesep}%
     {\undf@titlesep}%
-    {\normalfont\bfseries}%
+    {\normalfont\normalsize\bfseries}%
 }
 
 \renewcommand\subsubsection{%
   \@startsection{subsubsection}{3}{\z@}%
     {\undf@lowtitlesep}%
     {\undf@lowtitleafterskip}%
-    {\normalfont\bfseries\itshape}%
+    {\normalfont\normalsize\bfseries\itshape}%
 }
 
 \renewcommand\paragraph{%
   \@startsection{paragraph}{4}{\z@}%
     {\undf@lowtitlesep}%
     {\undf@lowtitleafterskip}%
-    {\normalfont\bfseries\itshape}%
+    {\normalfont\normalsize\itshape}%
 }
 
 \makeatother

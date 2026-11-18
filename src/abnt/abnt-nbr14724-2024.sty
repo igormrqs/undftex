@@ -39,13 +39,13 @@
 
 \captionsetup[figure]{
   name=Figura,
-  font=footnotesize,
+  font={footnotesize,stretch=1},
   labelsep=undfsep
 }
 
 \captionsetup[table]{
   name=Tabela,
-  font=footnotesize,
+  font={footnotesize,stretch=1},
   labelsep=undfsep
 }
 
@@ -110,6 +110,7 @@
   \begingroup
   \setlength{\parindent}{0pt}%
   \begin{list}{}{%
+    \renewcommand{\makelabel}[1]{##1\hfil}%
     \setlength{\leftmargin}{4cm}%
     \setlength{\labelwidth}{3.2cm}%
     \setlength{\labelsep}{0.8cm}%
@@ -134,6 +135,7 @@
   \begingroup
   \setlength{\parindent}{0pt}%
   \begin{list}{}{%
+    \renewcommand{\makelabel}[1]{##1\hfil}%
     \setlength{\leftmargin}{4cm}%
     \setlength{\labelwidth}{3.2cm}%
     \setlength{\labelsep}{0.8cm}%
@@ -166,18 +168,13 @@
 \newenvironment{undfglossario}
   {%
     \posttextual
-    \phantomsection
-    \addcontentsline{toc}{chapter}{GLOSSÁRIO}%
-    \thispagestyle{plain}%
+    \undf@specialheadingwithtoc{chapter}{GLOSSÁRIO}%
     \begingroup
-      \begin{center}
-        \normalsize\bfseries\MakeUppercase{GLOSSÁRIO}\par
-      \end{center}
-      \vspace{\baselineskip}%
       \setlength{\parindent}{0pt}%
       \setlength{\parskip}{0.6\baselineskip}%
   }
   {%
+    \par
     \endgroup
     \clearpage
   }

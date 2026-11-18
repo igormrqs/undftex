@@ -42,6 +42,8 @@
 \def\undf@areaconcentracao{}
 \def\undf@orientador{}
 \def\undf@coorientador{}
+\def\undf@rotuloorientador{Orientador}
+\def\undf@rotulocoorientador{Coorientador}
 \def\undf@dataaprovacao{}
 \def\undf@volumenumero{}
 \def\undf@catalogacao{}
@@ -61,7 +63,7 @@
 
 \newcommand{\autores}[1]{%
   \StrSubstitute{#1}{//}{, }[\undf@tmpautorlinha]%
-  \xdef\undf@autor{\undf@tmpautorlinha}%
+  \global\let\undf@autor\undf@tmpautorlinha
   \gdef\undf@autoresraw{#1}%
 }
 
@@ -83,8 +85,12 @@
 \newcommand{\objetivo}[1]{\gdef\undf@objetivo{#1}}
 \newcommand{\areadeconcentracao}[1]{\gdef\undf@areaconcentracao{#1}}
 
-\newcommand{\orientador}[1]{\gdef\undf@orientador{#1}}
-\newcommand{\coorientador}[1]{\gdef\undf@coorientador{#1}}
+\newcommand{\orientador}[1]{\gdef\undf@orientador{#1}\gdef\undf@rotuloorientador{Orientador}}
+\newcommand{\orientadora}[1]{\gdef\undf@orientador{#1}\gdef\undf@rotuloorientador{Orientadora}}
+\newcommand{\coorientador}[1]{\gdef\undf@coorientador{#1}\gdef\undf@rotulocoorientador{Coorientador}}
+\newcommand{\coorientadora}[1]{\gdef\undf@coorientador{#1}\gdef\undf@rotulocoorientador{Coorientadora}}
+\newcommand{\rotuloorientador}[1]{\gdef\undf@rotuloorientador{#1}}
+\newcommand{\rotulocoorientador}[1]{\gdef\undf@rotulocoorientador{#1}}
 \newcommand{\dataaprovacao}[1]{\gdef\undf@dataaprovacao{#1}}
 
 % ----------------------------------------------------
@@ -93,12 +99,13 @@
 \ExplSyntaxOn
 \cs_new_protected:Npn \undf_print_person_name:n #1
   {
-    \tl_set:Nx \l_tmpa_tl {#1}
+    \tl_set:Nx \l_tmpa_tl { \exp_not:o {#1} }
     % Titulos por extenso exigem espaco; abreviaturas exigem ponto.
+    % Suporta tambem espaco inquebravel (~) e espaco de controle (\ ).
     % Prefixos ambiguos sem ponto, como Ma e Me, permanecem no nome.
     \regex_replace_once:nnN
-      { \A \s* ( (Professora|Professor|Doutora|Doutor|Mestra|Mestre|Especialista) \s+
-                 | (Profa|Prof|Dra|Dr|Ma|Me|M\.?Sc|Ms|Esp) \. \s* )+ }
+      { \A (?: \s | \~ | \c{ } )* ( (Professora|Professor|Doutora|Doutor|Mestra|Mestre|Especialista) (?: \s | \~ | \c{ } )+
+                 | (Profa|Prof|Dra|Dr|Ma|Me|M\.?Sc|Ms|Esp) \. (?: \s | \~ | \c{ } )* )+ }
       {} \l_tmpa_tl
     \tl_trim_spaces:N \l_tmpa_tl
     \tl_use:N \l_tmpa_tl

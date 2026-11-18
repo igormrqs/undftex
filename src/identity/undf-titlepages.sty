@@ -81,10 +81,10 @@
       \undf@naturezatexto\par
     \ifdefempty{\undf@orientador}
       {}
-      {\vspace{\baselineskip}Orientador: \undfprintpersonname{\undf@orientador}\par}%
+      {\vspace{\baselineskip}\undf@rotuloorientador: \undfprintpersonname{\undf@orientador}\par}%
     \ifdefempty{\undf@coorientador}
       {}
-      {Coorientador: \undfprintpersonname{\undf@coorientador}\par}%
+      {\undf@rotulocoorientador: \undfprintpersonname{\undf@coorientador}\par}%
   \end{minipage}\par
 }
 

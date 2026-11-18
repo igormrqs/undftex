@@ -33,13 +33,7 @@
 % anexos, listas e índice.
 % ----------------------------------------------------
 
-\newcommand{\undf@specialheading}[1]{%
-  \cleardoublepage
-  \ifundf@pretextual
-    \thispagestyle{empty}%
-  \else
-    \thispagestyle{plain}%
-  \fi
+\newcommand{\undf@specialheadingbody}[1]{%
   {\centering
     \undf@sectioningfont
     \undf@sectioningtitle{#1}\par
@@ -48,10 +42,26 @@
   \@afterheading
 }
 
+\newcommand{\undf@specialheading}[1]{%
+  \cleardoublepage
+  \ifundf@pretextual
+    \thispagestyle{empty}%
+  \else
+    \thispagestyle{plain}%
+  \fi
+  \undf@specialheadingbody{#1}%
+}
+
 \newcommand{\undf@specialheadingwithtoc}[2]{%
-  \undf@specialheading{#2}%
+  \cleardoublepage
+  \ifundf@pretextual
+    \thispagestyle{empty}%
+  \else
+    \thispagestyle{plain}%
+  \fi
   \@ifundefined{phantomsection}{}{\phantomsection}%
   \addcontentsline{toc}{#1}{#2}%
+  \undf@specialheadingbody{#2}%
 }
 
 \makeatother

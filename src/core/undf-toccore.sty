@@ -31,39 +31,42 @@
 \contentsmargin{2.5em}
 
 % ----------------------------------------------------
-% Sumário
+% Sumário (NBR 6027:2012, 5.3):
+% indicativos alinhados à margem esquerda, títulos alinhados
+% pela coluna do indicativo mais extenso e mesma hierarquia
+% tipográfica adotada no corpo do texto.
 % ----------------------------------------------------
 \titlecontents{chapter}
-  [2.3em]
-  {\bfseries}
-  {\contentslabel{2.3em}}
-  {}
-  {\hfill\contentspage}
+  [5.2em]
+  {\normalfont\bfseries}
+  {\contentslabel{5.2em}}
+  {\hspace*{-5.2em}}
+  {\enspace\titlerule*[0.5pc]{.}\enspace\contentspage}
 
 \titlecontents{section}
-  [2.8em]
-  {\bfseries}
-  {\contentslabel{2.8em}}
-  {}
-  {\hfill\contentspage}
+  [5.2em]
+  {\normalfont}
+  {\contentslabel{5.2em}}
+  {\hspace*{-5.2em}}
+  {\enspace\titlerule*[0.5pc]{.}\enspace\contentspage}
 
 \titlecontents{subsection}
-  [5.1em]
+  [5.2em]
   {\normalfont\bfseries}
-  {\contentslabel{3.3em}}
-  {}
-  {\hfill\contentspage}
+  {\contentslabel{5.2em}}
+  {\hspace*{-5.2em}}
+  {\enspace\titlerule*[0.5pc]{.}\enspace\contentspage}
 
 \titlecontents{subsubsection}
-  [8.4em]
-  {\normalfont\bfseries\itshape}
-  {\contentslabel{3.8em}}
-  {}
-  {\hfill\contentspage}
-
-\titlecontents{paragraph}
-  [13.2em]
+  [5.2em]
   {\normalfont\bfseries\itshape}
   {\contentslabel{5.2em}}
-  {}
-  {\hfill\contentspage}
+  {\hspace*{-5.2em}}
+  {\enspace\titlerule*[0.5pc]{.}\enspace\contentspage}
+
+\titlecontents{paragraph}
+  [5.2em]
+  {\normalfont\itshape}
+  {\contentslabel{5.2em}}
+  {\hspace*{-5.2em}}
+  {\enspace\titlerule*[0.5pc]{.}\enspace\contentspage}

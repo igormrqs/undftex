@@ -19,24 +19,24 @@
 \counterwithout{equation}{chapter}
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{3}
-\renewcommand\section{%
-  \@startsection{section}{1}{\z@}{\baselineskip}{.5\baselineskip}{\normalfont\bfseries}%
+\renewcommand{\undf@orig@section}{%
+  \@startsection{section}{1}{\z@}{\baselineskip}{.5\baselineskip}{\normalfont\normalsize\bfseries}%
 }
 \renewcommand\subsection{%
-  \@startsection{subsection}{2}{\z@}{\baselineskip}{.5\baselineskip}{\normalfont\bfseries}%
+  \@startsection{subsection}{2}{\z@}{\baselineskip}{.5\baselineskip}{\normalfont\normalsize\bfseries}%
 }
 \renewcommand\subsubsection{%
-  \@startsection{subsubsection}{3}{\z@}{\baselineskip}{.5\baselineskip}{\normalfont\bfseries\itshape}%
+  \@startsection{subsubsection}{3}{\z@}{\baselineskip}{.5\baselineskip}{\normalfont\normalsize\bfseries\itshape}%
 }
 \renewcommand\chapter{%
   \ClassError{undftex}{O perfil artigo usa \string\section, nao \string\chapter}%
     {Use \string\section\space e \string\input\space no miolo do artigo.}%
 }
 
-% O sumário do volume acompanha a hierarquia real do miolo.
-\titlecontents{section}[2.3em]{\bfseries}{\contentslabel{2.3em}}{}{\hfill\contentspage}
-\titlecontents{subsection}[2.8em]{\normalfont\bfseries}{\contentslabel{2.8em}}{}{\hfill\contentspage}
-\titlecontents{subsubsection}[5.1em]{\normalfont\bfseries\itshape}{\contentslabel{3.3em}}{}{\hfill\contentspage}
+% O sumário do volume acompanha a hierarquia real do miolo (NBR 6027:2012).
+\titlecontents{section}[3.8em]{\normalfont\bfseries}{\contentslabel{3.8em}}{\hspace*{-3.8em}}{\enspace\titlerule*[0.5pc]{.}\enspace\contentspage}
+\titlecontents{subsection}[3.8em]{\normalfont\bfseries}{\contentslabel{3.8em}}{\hspace*{-3.8em}}{\enspace\titlerule*[0.5pc]{.}\enspace\contentspage}
+\titlecontents{subsubsection}[3.8em]{\normalfont\bfseries\itshape}{\contentslabel{3.8em}}{\hspace*{-3.8em}}{\enspace\titlerule*[0.5pc]{.}\enspace\contentspage}
 
 % Referências adotam a abertura institucional do TCC convencional.
 \defbibheading{undfreferences}[REFERÊNCIAS]{%
@@ -107,9 +107,10 @@
 
 % Complementos do artigo seguem o fluxo textual e usam o mesmo nível no sumário.
 \newcommand{\undf@complementoartigo}[1]{%
-  \section*{#1}%
+  \par\Needspace{4\baselineskip}%
   \phantomsection
   \addcontentsline{toc}{section}{#1}%
+  \undf@orig@section*{#1}%
 }
 \renewenvironment{undfglossario}
   {\undf@complementoartigo{GLOSSÁRIO}\begingroup\setlength{\parindent}{0pt}}

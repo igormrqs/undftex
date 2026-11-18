@@ -35,15 +35,28 @@
     \directlua{
       undf_image_warnings_seen = undf_image_warnings_seen or {}
       local raw = "\luaescapestring{#1}"
-      local path = kpse.find_file(raw) or raw
-      local file = io.open(path, "rb")
-      if file then
+      local candidates = { raw }
+      if not raw:match("\%.[A-Za-z0-9]+$") then
+        for _, ext in ipairs({ ".pdf", ".png", ".jpg", ".jpeg" }) do
+          table.insert(candidates, raw .. ext)
+        end
+      end
+      local resolved, file = nil, nil
+      for _, cand in ipairs(candidates) do
+        local found = kpse.find_file(cand) or cand
+        file = io.open(found, "rb")
+        if file then
+          resolved = found
+          break
+        end
+      end
+      if file and resolved then
         local size = file:seek("end")
         file:close()
         if size then
           local mb = size / 1048576
-          if mb > 5 and not undf_image_warnings_seen[path] then
-            undf_image_warnings_seen[path] = true
+          if mb > 5 and not undf_image_warnings_seen[resolved] then
+            undf_image_warnings_seen[resolved] = true
             local rounded = math.floor(mb * 10 + 0.5) / 10
             local level = "imagem pesada"
             local advice = "recomenda-se otimizar para um tamanho abaixo de 5 MB antes da entrega final"
@@ -294,11 +307,23 @@
 % ----------------------------------------------------
 \newcommand{\undf@fontedefault}{elaboração própria}
 
+\ExplSyntaxOn
+\cs_new_protected:Npn \undf_print_source_text:n #1
+  {
+    \tl_set:Nn \l_tmpa_tl {#1}
+    \tl_trim_spaces:N \l_tmpa_tl
+    \tl_use:N \l_tmpa_tl
+    \regex_match:nnF { \. \Z } {#1} { . }
+  }
+\cs_new_eq:NN \undf@printsourcetext \undf_print_source_text:n
+\ExplSyntaxOff
+
 \newcommand{\undffonte}[1]{%
-  \par
+  \par\nopagebreak
   \begingroup
+    \singlespacing
     \footnotesize
-    Fonte: #1.\par
+    \noindent Fonte:\space\undf@printsourcetext{#1}\par
   \endgroup
 }
 

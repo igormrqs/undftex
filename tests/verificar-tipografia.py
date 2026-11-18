@@ -93,7 +93,7 @@ def verify_titles(path, root, word_pages, entries):
         if name in ("Curto", "Duas", "SemNumero"):
             assert len(lines) == minimum_lines, f"{marker}: quantidade de linhas inesperada"
         if number is not None:
-            assert [word["text"] for word in lines[0]][:2] == [number, marker.upper() if name != "Controle" else marker], lines[0]
+            assert [word["text"] for word in lines[0]][:2] == [number, marker.upper()], lines[0]
             differences = [row[0]["left"] - first["left"] for row in lines[1:]]
             assert all(abs(value) <= tolerance for value in differences), (
                 f"{marker}: continuacao desalinhada em pt PDF {differences}, tolerancia {tolerance}")
@@ -105,7 +105,8 @@ def verify_titles(path, root, word_pages, entries):
             assert abs((lines[0][0]["left"] + lines[0][-1]["right"]) / 2 - text_center) <= tolerance
         body_fonts = [entry for entry in entries if entry["page"] == page
                       and first["top"] * 2 - 3 <= entry["top"] < sentinel["top"] * 2 - 3]
-        assert body_fonts and all(entry["size"] == 24 and entry["bold"] for entry in body_fonts), body_fonts
+        expected_bold = name != "Controle"
+        assert body_fonts and all(entry["size"] == 24 and entry["bold"] is expected_bold and not entry["italic"] for entry in body_fonts), body_fonts
         label = labels["f05:" + name.lower()]
         toc = [groups for groups in contents if marker.casefold() in groups[1].casefold()]
         assert len(toc) == 1 and toc[0][2:4] == [label[1], label[3]], f"{marker}: pagina/destino AUX e sumario divergem"
@@ -159,11 +160,15 @@ def verify(path, profile):
 
     checks = []
 
-    def marker(name, size, bold=False, italic=False, occurrences=1, heading=False):
+    def marker(name, size, bold=False, italic=False, occurrences=1, heading=False, uppercase=None):
         found = [entry for entry in entries if name.lower() in entry["text"].lower()]
         assert len(found) == occurrences, f"{name}: ocorrencias {len(found)}, esperadas {occurrences}"
         for entry in found:
             assert (entry["size"], entry["bold"], entry["italic"]) == (size, bold, italic), entry
+            if uppercase is True:
+                assert name.upper() in entry["text"], entry
+            elif uppercase is False:
+                assert name in entry["text"], entry
         if heading:
             title = found[0]
             words = word_pages[title["page"] - 1]
@@ -178,12 +183,16 @@ def verify(path, profile):
         checks.extend(found)
         return found
 
-    primary = marker("FcincoPrimaria", 24, True, occurrences=2, heading=True)
-    marker("FcincoSecundaria", 24, True, occurrences=2, heading=True)
-    marker("FcincoTerciaria", 24, True, profile == "artigo", occurrences=2, heading=True)
-    if profile != "artigo":
-        marker("FcincoQuaternaria", 24, True, True, occurrences=2, heading=True)
-        marker("FcincoQuinaria", 24, True, True, occurrences=2, heading=True)
+    if profile == "artigo":
+        primary = marker("FcincoPrimaria", 24, True, False, occurrences=2, heading=True, uppercase=True)
+        marker("FcincoSecundaria", 24, True, False, occurrences=2, heading=True, uppercase=False)
+        marker("FcincoTerciaria", 24, True, True, occurrences=2, heading=True, uppercase=False)
+    else:
+        primary = marker("FcincoPrimaria", 24, True, False, occurrences=2, heading=True, uppercase=True)
+        marker("FcincoSecundaria", 24, False, False, occurrences=2, heading=True, uppercase=True)
+        marker("FcincoTerciaria", 24, True, False, occurrences=2, heading=True, uppercase=False)
+        marker("FcincoQuaternaria", 24, True, True, occurrences=2, heading=True, uppercase=False)
+        marker("FcincoQuinaria", 24, False, True, occurrences=2, heading=True, uppercase=False)
     marker("FcincoCorpo", 24)
     quote = marker("FcincoCitacao", 20)[0]
     margin = primary[-1]["left"]

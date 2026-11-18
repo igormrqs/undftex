@@ -33,7 +33,8 @@
 \LoadClass[12pt,a4paper,oneside]{report}
 
 \makeatletter
-\def\input@path{{src/core/}{src/identity/}{src/abnt/}{src/biblatex/}}
+\providecommand*{\input@path}{}
+\edef\input@path{{src/core/}{src/identity/}{src/abnt/}{src/biblatex/}{src/profiles/}\input@path}
 \makeatother
 
 % ----------------------------------------------------
@@ -51,9 +52,7 @@
 % ----------------------------------------------------
 % Núcleo técnico
 % ----------------------------------------------------
-\ifundfartigo
-  \PassOptionsToPackage{english}{babel}
-\fi
+\PassOptionsToPackage{english}{babel}
 \RequirePackage{undf-engine}
 \RequirePackage{undf-metadata}
 \RequirePackage{undf-identity}
@@ -65,7 +64,6 @@
 \RequirePackage{undf-structure}
 \RequirePackage{undf-toccore}
 \RequirePackage{undf-titlepages}
-\RequirePackage{undf-hyperref}
 
 % ----------------------------------------------------
 % Camada normativa ABNT
@@ -74,6 +72,7 @@
 \RequirePackage{abnt-nbr6028-2021}
 \RequirePackage{abnt-nbr6027-2012}
 \RequirePackage{abnt-nbr6023-2025}
+\RequirePackage{undf-hyperref}
 
 % ----------------------------------------------------
 % Camada bibliográfica institucional
@@ -87,5 +86,5 @@
 
 % O artigo compartilha mecanismos; a apresentação institucional é chamada pelo modelo de entrega.
 \ifundfartigo
-  \RequirePackage{src/profiles/undf-artigo}
+  \RequirePackage{undf-artigo}
 \fi

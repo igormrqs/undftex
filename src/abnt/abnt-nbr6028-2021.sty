@@ -52,8 +52,9 @@
     \tl_set:Nv \l_undf_abstract_words_tl { undfcontent@#1 }
     \tl_set:Nx \l_undf_abstract_words_tl
       { \tl_to_str:N \l_undf_abstract_words_tl }
+    \regex_replace_all:nnN { \\[A-Za-z@]*(?:cite|ref|label|begin|end)[A-Za-z@]*\*?(?:\[[^\]]*\])*\x{7B}[^\x{7D}]*\x{7D} } { ~ } \l_undf_abstract_words_tl
     \regex_replace_all:nnN { \\[A-Za-z@]+\*? } { ~ } \l_undf_abstract_words_tl
-    \regex_count:nVN { [A-Za-z0-9À-ÖØ-öø-ÿ]+ } \l_undf_abstract_words_tl \l_undf_abstract_words_int
+    \regex_count:nVN { [A-Za-z0-9À-ÖØ-öø-ÿ]+(?:-[A-Za-z0-9À-ÖØ-öø-ÿ]+)* } \l_undf_abstract_words_tl \l_undf_abstract_words_int
     \int_compare:nNnT { \l_undf_abstract_words_int } < { \undf@abstractminwords }
       {
         \PackageWarningNoLine{abnt-nbr6028-2021}
@@ -71,7 +72,7 @@
 % A caixa e descartada: restaura contadores registrados no LaTeX e nao
 % registra citacoes/auxiliares como se o conteudo tivesse sido impresso.
 % Nao desfaz definicoes globais arbitrarias feitas pelo autor.
-\newcommand{\undf@measurecontent}[2]{%
+\newcommand{\undf@measurecontent}[3][]{%
   \begingroup
     \let\undf@savedelt\@elt
     \def\@elt##1{\noexpand\setcounter{##1}{\number\value{##1}}}%
@@ -85,10 +86,11 @@
       \boolfalse{backtracker}%
     }{}%
     \setbox\undf@abstractmeasurebox=\vbox{%
-      \hsize=#1
+      \hsize=#2
       \setlength{\parindent}{0pt}%
       \setlength{\parskip}{0pt}%
-      \noindent #2\par
+      #1\relax
+      \noindent #3\par
     }%
     \undf@restorecounters
     \edef\undf@measuredheight{\endgroup
@@ -96,32 +98,38 @@
   \undf@measuredheight
 }
 
-\newcommand{\undf@warnrawpagefit}[3][\textwidth]{%
+\newcommand{\undf@warnrawpagefit}[4][]{%
   \begingroup
-    \undf@measurecontent{#1}{#2}%
+    \undf@measurecontent[#1]{#2}{#3}%
     \undf@abstractmaxheight=\dimexpr\textheight*85/100\relax
     \ifdim\undf@abstractheight>\undf@abstractmaxheight
-      \PackageWarningNoLine{abnt-nbr6028-2021}{O #3 pode ultrapassar uma pagina; reduza o conteudo ou revise o elemento}%
+      \PackageWarningNoLine{abnt-nbr6028-2021}{O #4 pode ultrapassar uma pagina; reduza o conteudo ou revise o elemento}%
     \fi
   \endgroup
 }
 
 \newcommand{\undfwarncontentpagefit}[3][\textwidth]{%
   \undfifcontent{#2}
-    {\undf@warnrawpagefit[#1]{\undfusecontent{#2}}{#3}}
+    {\undf@warnrawpagefit{#1}{\undfusecontent{#2}}{#3}}
+    {}%
+}
+
+\newcommand{\undf@warnstyledcontentpagefit}[4]{%
+  \undfifcontent{#3}
+    {\undf@warnrawpagefit[#1]{#2}{\undfusecontent{#3}}{#4}}
     {}%
 }
 
 \newcommand{\undfwarnerratapagefit}{%
   \ifdefempty{\undf@erratatexto}
     {}
-    {\undf@warnrawpagefit{\undf@errataref\par\undf@erratatexto}{errata}}%
+    {\undf@warnrawpagefit[\singlespacing]{\textwidth}{\undf@errataref\par\undf@erratatexto}{errata}}%
 }
 
 \newcommand{\undfwarncatalogacaopagefit}{%
   \ifdefempty{\undf@catalogacao}
     {}
-    {\undf@warnrawpagefit[0.75\textwidth]{\undf@catalogacao}{ficha catalografica textual}}%
+    {\undf@warnrawpagefit[\footnotesize\singlespacing]{0.75\textwidth}{\undf@catalogacao}{ficha catalografica textual}}%
 }
 
 \newcommand{\undfwarnabstractsize}[2]{%
@@ -159,9 +167,9 @@
 
 \newcommand{\undfvalidateonepagecontents}{%
   \undfvalidateabstractcontents
-  \undfwarncontentpagefit[0.42\textwidth]{dedicatoria}{dedicatoria}%
+  \undf@warnstyledcontentpagefit{\small\singlespacing}{0.42\textwidth}{dedicatoria}{dedicatoria}%
   \undfwarncontentpagefit{agradecimentos}{agradecimentos}%
-  \undfwarncontentpagefit[0.50\textwidth]{epigrafe}{epigrafe}%
+  \undf@warnstyledcontentpagefit{\singlespacing}{0.50\textwidth}{epigrafe}{epigrafe}%
   \undfwarnerratapagefit
   \undfwarncatalogacaopagefit
 }
