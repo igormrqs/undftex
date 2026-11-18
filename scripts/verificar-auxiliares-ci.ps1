@@ -1,3 +1,4 @@
+#Requires -Version 7.0
 # Contrato de diretorios de include: mesmas verificacoes em Windows e Linux.
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path $PSScriptRoot -Parent
@@ -41,7 +42,7 @@ try {
     Remove-Item Function:lualatex
     Confirmar-Saidas build/positivo/fontes/nivel um @('aux')
     Confirmar-Saidas build/positivo/exemplo/capitulos 'capitulo dois' @('aux')
-    $texto = (& pdftotext build/positivo/principal.pdf -) -join ' '
+    $texto = (& pdftotext -enc UTF-8 build/positivo/principal.pdf -) -join ' '
     if ($LASTEXITCODE -ne 0 -or $texto -notmatch 'SENTINELA-UM' -or $texto -notmatch 'SENTINELA-DOIS') { throw 'Conteudo das inclusoes ausente' }
     if ((Get-FileHash -LiteralPath fontes/nivel/um.tex).Hash -ne $hashFonte -or (Test-Path build/positivo/fontes/nivel/um.tex)) { throw 'Fonte alterada ou copiada para build' }
     Registrar 'A01-diretorios-antes-do-compilador-aux-e-conteudo'

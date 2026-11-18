@@ -1,11 +1,18 @@
+﻿#Requires -Version 7.0
 # Injeções somente em copia descartavel. Cada erro precisa ter a causa esperada.
 $ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $raiz = Split-Path $PSScriptRoot -Parent
+foreach ($pre in 'bibliografia-listas.pdf', 'bibliografia-listas.log', 'bibliografia-patentes.bcf', 'resumo.json', 'datamodel-bibliografia-patentes/bibliografia-patentes.blg') {
+    if (-not (Test-Path -LiteralPath "$raiz/build/perfis/$pre" -PathType Leaf)) {
+        throw "Pre-condicao ausente ($pre): execute ./scripts/verificar-perfis.ps1 integralmente antes de verificar-infraestrutura-ci.ps1."
+    }
+}
 $temporario = [System.IO.Path]::GetFullPath((Join-Path ([System.IO.Path]::GetTempPath()) ("undf-ci-" + [guid]::NewGuid().ToString('N'))))
 $resultados = @()
 New-Item -ItemType Directory -Path $temporario | Out-Null
 try {
-    $arquivos = @(& git -C $raiz ls-files --cached --others --exclude-standard)
+    $arquivos = @(& git -C $raiz -c core.quotepath=false ls-files --cached --others --exclude-standard)
     if ($LASTEXITCODE -ne 0) { throw 'Nao foi possivel copiar as fontes para os testes negativos' }
     foreach ($arquivo in $arquivos) {
         $destino = Join-Path $temporario $arquivo

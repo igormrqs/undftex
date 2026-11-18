@@ -1,3 +1,4 @@
+#Requires -Version 7.0
 # Publicacao local de uma geracao completa. O bloqueio cobre preflight, build e troca.
 function Obter-OrigemPerfil([string]$Documento) {
     $raiz = (Get-Location).ProviderPath
@@ -114,6 +115,19 @@ function Iniciar-ArtefatosPerfis([string[]]$Documentos) {
             } | ForEach-Object {
                 if ([IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($_.FullName)) -ne $etapa) { throw 'Produto fora da etapa' }
                 Remove-Item -LiteralPath $_.FullName -Recurse -Force
+            }
+            $caminhoDoc = Join-Path $raiz $documento
+            if (Test-Path -LiteralPath $caminhoDoc -PathType Leaf) {
+                $fonteDoc = (Get-Content -LiteralPath $caminhoDoc -Raw -Encoding utf8) -replace '(?m)(?<!\\)((?:\\\\)*)%.*$', '$1'
+                foreach ($inc in [regex]::Matches($fonteDoc, '\\(?:undfincludechapter|include)\s*\{([^{}]+)\}')) {
+                    $relCap = $inc.Groups[1].Value.Trim('"').Replace('\', '/') -replace '\.tex$', ''
+                    if ($relCap -and -not $relCap.StartsWith('/') -and '..' -notin ($relCap -split '/')) {
+                        $auxCap = [IO.Path]::GetFullPath((Join-Path $etapa "$relCap.aux"))
+                        if ($auxCap.StartsWith($etapa + [IO.Path]::DirectorySeparatorChar) -and (Test-Path -LiteralPath $auxCap -PathType Leaf)) {
+                            Remove-Item -LiteralPath $auxCap -Force
+                        }
+                    }
+                }
             }
         }
         return @{ bloqueio = $bloqueio; diretorio = $diretorio; etapa = $etapa; publico = $publico;

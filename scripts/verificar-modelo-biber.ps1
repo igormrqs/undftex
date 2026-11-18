@@ -1,3 +1,4 @@
+#Requires -Version 7.0
 # Valida o multiconjunto de avisos por chave/campo; nao aceita um teto generico.
 param(
     [Parameter(Mandatory)][string]$Documento,

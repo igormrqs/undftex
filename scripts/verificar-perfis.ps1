@@ -1,3 +1,4 @@
+#Requires -Version 7.0
 # Compila e le a selecao auditavel em tests/regressao.json, sem exigir Perl.
 param([string[]]$Documentos)
 $ErrorActionPreference = 'Stop'

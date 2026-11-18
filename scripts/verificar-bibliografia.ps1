@@ -1,3 +1,4 @@
+#Requires -Version 7.0
 # Confere chamadas e referencias no PDF das fixtures bibliograficas (LuaLaTeX/Biber).
 param(
     [string]$Diretorio = 'build/perfis',
@@ -5,6 +6,7 @@ param(
     [string]$PastaFixtures = 'tests'
 )
 $ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $raiz = Split-Path $PSScriptRoot -Parent
 $casos = @(Get-Content -LiteralPath (Join-Path $raiz "$PastaFixtures/$Documento.json") -Raw -Encoding utf8 | ConvertFrom-Json)
 if ($casos.Count -eq 0 -or @($casos.id | Sort-Object -Unique).Count -ne $casos.Count) { throw "Expectativas vazias ou IDs duplicados: $Documento" }
@@ -14,8 +16,9 @@ $modelos = Get-Content -LiteralPath "$raiz/tests/avisos-biber.json" -Raw -Encodi
 if ($modelos.PSObject.Properties[$Documento]) {
     & "$PSScriptRoot/verificar-modelo-biber.ps1" -Documento $Documento -Diretorio $Diretorio -SomenteLer
 }
-$texto = (& pdftotext -layout "$Diretorio/$Documento.pdf" -) -join "`n"
+$texto = (& pdftotext -enc UTF-8 -layout "$Diretorio/$Documento.pdf" -) -join "`n"
 if ($LASTEXITCODE -ne 0) { throw "Falha na leitura de $Documento.pdf" }
+$logNormalizado = (Get-Content -LiteralPath "$Diretorio/$Documento.log" -Raw -Encoding utf8) -replace '\s+', ' '
 $paginas = $texto -split "`f"
 $html = ''
 if (@($casos | Where-Object { $_.links -or $_.linksAusentes }).Count -gt 0) {
@@ -80,17 +83,14 @@ foreach ($caso in $casos) {
         if ($partes[0] -notmatch $item) { $falhas += "Padrao ausente na chamada: $item" }
     }
     foreach ($item in $caso.avisos) {
-        $log = (Get-Content -LiteralPath "$Diretorio/$Documento.log" -Raw) -replace '\s+', ' '
-        if ($log -notmatch $item) { $falhas += "Aviso esperado ausente: $item" }
+        if ($logNormalizado -notmatch $item) { $falhas += "Aviso esperado ausente: $item" }
     }
     foreach ($item in $caso.contagensAvisos.PSObject.Properties) {
-        $log = (Get-Content -LiteralPath "$Diretorio/$Documento.log" -Raw) -replace '\s+', ' '
-        $quantidade = [regex]::Matches($log, $item.Name).Count
+        $quantidade = [regex]::Matches($logNormalizado, $item.Name).Count
         if ($quantidade -ne $item.Value) { $falhas += "Aviso $($item.Name): esperado $($item.Value), observado $quantidade" }
     }
     foreach ($item in $caso.avisosAusentes) {
-        $log = (Get-Content -LiteralPath "$Diretorio/$Documento.log" -Raw) -replace '\s+', ' '
-        if ($log -match $item) { $falhas += "Aviso indevido: $item" }
+        if ($logNormalizado -match $item) { $falhas += "Aviso indevido: $item" }
     }
     foreach ($item in $caso.identificadoresNoTexto) {
         # Identificadores nao recebem hifenizacao editorial; conservam os hifens dos dados.

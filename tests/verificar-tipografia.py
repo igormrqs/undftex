@@ -66,7 +66,7 @@ def verify_titles(path, root, word_pages, entries):
     contents = [brace_groups(line) for line in path.with_suffix(".toc").read_text(
         encoding="utf-8").splitlines() if line.startswith("\\contentsline")]
     destinations_output = subprocess.run(["pdfinfo", "-dests", str(path)], check=True,
-                                         capture_output=True, text=True).stdout
+                                         capture_output=True, text=True, encoding="utf-8").stdout
     destinations = {name: int(page) for page, name in re.findall(
         r'^\s*(\d+)\s+\[.*\]\s+"([^"]+)"', destinations_output, re.MULTILINE)}
     cases = [("Curto", "1", 1), ("Duas", "2", 2), ("Quatro", "3", 4),

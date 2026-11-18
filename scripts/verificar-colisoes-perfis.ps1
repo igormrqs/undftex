@@ -1,12 +1,14 @@
+#Requires -Version 7.0
 # F07 persistente: exercita a entrada real em uma copia isolada, inclusive falhas.
 $ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $raiz = Split-Path $PSScriptRoot -Parent
 $temporario = Join-Path ([IO.Path]::GetTempPath()) ('undf-f07-' + [guid]::NewGuid().ToString('N'))
 $temporario = [IO.Path]::GetFullPath($temporario)
 $resultados = @()
 New-Item -ItemType Directory -Path $temporario | Out-Null
 try {
-    $arquivos = @(& git -C $raiz ls-files --cached --others --exclude-standard)
+    $arquivos = @(& git -C $raiz -c core.quotepath=false ls-files --cached --others --exclude-standard)
     if ($LASTEXITCODE) { throw 'Nao foi possivel copiar fontes para F07' }
     foreach ($arquivo in $arquivos) {
         $destino = Join-Path $temporario $arquivo
@@ -49,7 +51,7 @@ try {
         Write-Host "F07 ${Id}: aprovado."
     }
     function Texto-Pdf([string]$Nome) {
-        $texto = (& pdftotext "$temporario/build/perfis/$Nome.pdf" - | Out-String)
+        $texto = (& pdftotext -enc UTF-8 "$temporario/build/perfis/$Nome.pdf" - | Out-String)
         if ($LASTEXITCODE) { throw "PDF F07 ilegivel: $Nome" }
         return $texto
     }

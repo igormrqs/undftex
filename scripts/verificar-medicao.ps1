@@ -1,3 +1,4 @@
+#Requires -Version 7.0
 # F04: estado da medicao, notas impressas e contratos de tamanho. Nao publica PDFs.
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/contratos-ci.ps1"
@@ -11,7 +12,7 @@ try {
         Write-Host "F04 ${Id}: aprovado."
     }
     function Ler-Pdf([string]$Nome) {
-        $texto = (& pdftotext -layout "$diretorio/$Nome.pdf" -) -join "`n"
+        $texto = (& pdftotext -enc UTF-8 -layout "$diretorio/$Nome.pdf" -) -join "`n"
         if ($LASTEXITCODE) { throw "Falha na leitura F04: $Nome" }
         return $texto -replace '\s+', ' '
     }

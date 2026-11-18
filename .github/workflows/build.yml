@@ -6,9 +6,17 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   latex:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Obter o repositorio
         uses: actions/checkout@v4
@@ -29,13 +37,13 @@ jobs:
             test -n "${GITHUB_WORKSPACE:-}"
             test "$workspace" = "$(realpath -- "$GITHUB_WORKSPACE")"
             test -d "$workspace/.git"
-            test "${GITHUB_REPOSITORY:-}" = "igormrqs/undftex"
+            test -n "${GITHUB_REPOSITORY:-}"
             origin="$(git config --file "$workspace/.git/config" --get remote.origin.url)"
             case "$origin" in
-              https://github.com/igormrqs/undftex|https://github.com/igormrqs/undftex.git) ;;
-              *) echo "Origem Git inesperada no workspace" >&2; exit 1 ;;
+              "https://github.com/${GITHUB_REPOSITORY}"|"https://github.com/${GITHUB_REPOSITORY}.git") ;;
+              *) echo "Origem Git inesperada no workspace: $origin" >&2; exit 1 ;;
             esac
-            printf 'Git no conteiner: usuario=%s uid=%s HOME=%s workspace=%s owner=%s\n' "$(id -un)" "$(id -u)" "${HOME:?}" "$workspace" "$(stat -c '%u:%g' "$workspace")"
+            printf 'Git no conteiner: repo=%s usuario=%s uid=%s HOME=%s workspace=%s owner=%s\n' "$GITHUB_REPOSITORY" "$(id -un)" "$(id -u)" "${HOME:?}" "$workspace" "$(stat -c '%u:%g' "$workspace")"
             git config --global --add safe.directory "$workspace"
             test "$workspace" = "$(realpath -- "$(git -C "$workspace" rev-parse --show-toplevel)")"
             test "$(git -C "$workspace" rev-parse HEAD)" = "$GITHUB_SHA"
@@ -49,6 +57,8 @@ jobs:
           if-no-files-found: error
           path: |
             build/ci/
+            build/integridade/*.log
+            build/integridade/*-saida.txt
             build/f05/*-resultado.json
             build/f05/*.log
             build/f05/*.xml
@@ -57,6 +67,11 @@ jobs:
             build/perfis-falha.json
             build/perfis-etapa-*/*.log
             build/perfis-etapa-*/*-passagem-*.txt
+            build/perfis-etapa-*/*-biber.txt
+            build/perfis-etapa-*/*-resultados.json
+            build/perfis-etapa-*/datamodel-*/resultado.json
+            build/perfis-etapa-*/datamodel-*/*.blg
+            build/perfis-etapa-*/datamodel-*/validacao.txt
             build/perfis-etapa-*/resumo*.json
             build/f04/*.log
             build/f04/*-biber.txt
@@ -73,4 +88,5 @@ jobs:
             build/controles-ci/*.log
             build/controles-ci/*-biber.txt
             manuais/**/build/*-info.txt
+            manuais/**/build/*-passagem-*.txt
             manuais/**/build/*.log

@@ -38,6 +38,7 @@ texput.log
 *.pdfsync
 *.synctex(busy)
 build/
+manuais/**/build/
 dist/
 _release/
 
@@ -46,6 +47,8 @@ _release/
 !figuras/**/*.pdf
 !identidade/**/*.pdf
 !opcional/**/*.pdf
+!exemplo/opcional/**/*.pdf
+!manuais/**/figuras/**/*.pdf
 
 # Arquivos locais temporários
 .gitignore.txt

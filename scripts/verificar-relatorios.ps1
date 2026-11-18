@@ -1,13 +1,15 @@
+#Requires -Version 7.0
 # Confere registros parciais e relatorios finais, respeitando seus escopos distintos.
 param(
     [string]$Diretorio = '.',
     [string[]]$Documentos = @('portfolio.tex', 'portfolio-exemplo-undf.tex', 'relatorio-projeto.tex', 'relatorio-projeto-aplicado.tex', 'relatorio-projeto-aplicado-exemplo-undf.tex', 'negocio-tecnologico.tex', 'relatorio-projeto-exemplo-undf.tex', 'negocio-tecnologico-exemplo-undf.tex')
 )
 $ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 foreach ($documento in $Documentos) {
     $nome = [System.IO.Path]::GetFileNameWithoutExtension($documento)
     if ($nome -notin @('portfolio', 'portfolio-exemplo-undf', 'relatorio-projeto', 'relatorio-projeto-aplicado', 'relatorio-projeto-aplicado-exemplo-undf', 'negocio-tecnologico', 'relatorio-projeto-exemplo-undf', 'negocio-tecnologico-exemplo-undf')) { continue }
-    $texto = (& pdftotext -layout "$Diretorio/$nome.pdf" -) -join "`n"
+    $texto = (& pdftotext -enc UTF-8 -layout "$Diretorio/$nome.pdf" -) -join "`n"
     if ($LASTEXITCODE -ne 0) { throw "Falha na leitura de $nome.pdf" }
     $parcial = $nome -in @('relatorio-projeto-aplicado', 'relatorio-projeto-aplicado-exemplo-undf')
     if ($parcial) {
@@ -40,7 +42,7 @@ foreach ($documento in $Documentos) {
     if (($nome -like 'relatorio-projeto*' -or $nome -like 'portfolio*') -and $texto -match '(?im)^\s*(?:PARTE\s+II\b.*ARTIGO|ARTIGO\s+CIENTÍFICO)\s*$') {
         throw "O relatorio herdou uma parte de artigo: $nome"
     }
-    $log = (Get-Content "$Diretorio/$nome.log" -Raw) -replace '\s+', ' '
+    $log = (Get-Content "$Diretorio/$nome.log" -Raw -Encoding utf8) -replace '\s+', ' '
     if ($log -match 'Overfull|Citation .* undefined|There were undefined|recomenda de 150 a 500') {
         throw "Aviso inesperado em $nome.log"
     }

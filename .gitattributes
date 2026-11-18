@@ -1,0 +1,28 @@
+# Normalização de finais de linha e identificação de binários
+* text=auto eol=lf
+
+*.tex text eol=lf
+*.cls text eol=lf
+*.sty text eol=lf
+*.bbx text eol=lf
+*.cbx text eol=lf
+*.dbx text eol=lf
+*.bib text eol=lf
+*.md text eol=lf
+*.ps1 text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+.latexmkrc text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+LICENSE text eol=lf
+
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.docx binary
+*.zip binary

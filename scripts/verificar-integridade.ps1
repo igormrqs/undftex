@@ -1,3 +1,4 @@
+#Requires -Version 7.0
 # Regressao F01/F02: verifica texto do PDF e falhas de inclusao. Requer LuaLaTeX e pdftotext.
 param([ValidateSet('Todos', 'F01', 'F02')][string]$Caso = 'Todos')
 $ErrorActionPreference = 'Stop'
@@ -13,7 +14,7 @@ try {
         & lualatex -no-shell-escape -interaction=nonstopmode -halt-on-error "-output-directory=$diretorio" $fonte > "$diretorio/$Nome-saida.txt" 2>&1
         $codigo = $LASTEXITCODE
         if ($FalhaEsperada) {
-            $logEsperado = Get-Content -LiteralPath "$diretorio/$Nome.log" -Raw
+            $logEsperado = Get-Content -LiteralPath "$diretorio/$Nome.log" -Raw -Encoding utf8
             Confirmar-FalhaEsperada $codigo $logEsperado $ErroEsperado
             return
         }
@@ -21,7 +22,7 @@ try {
         Confirmar-Saidas $diretorio $Nome @('pdf', 'log')
     }
     function Ler-Pdf([string]$Nome) {
-        $texto = (& pdftotext -layout "$diretorio/$Nome.pdf" -) -join "`n"
+        $texto = (& pdftotext -enc UTF-8 -layout "$diretorio/$Nome.pdf" -) -join "`n"
         if ($LASTEXITCODE -ne 0) { throw "Falha na leitura de $Nome.pdf" }
         return $texto -replace '\s+', ' '
     }
@@ -73,7 +74,7 @@ try {
             $caminho = if ($nome -eq 'caminho-incorreto') { 'build/integridade/pasta-incorreta/capitulo-um' } else { 'build/integridade/capitulo-inexistente' }
             $anterior = if ($nome -eq 'ausente-apos-capitulo') { '\undfincludechapter{build/integridade/capitulo-um}' } else { '' }
             Compilar $nome ("\documentclass{undftex}`n\begin{document}`n$anterior`n\undfincludechapter{$caminho}`n\end{document}") -FalhaEsperada
-            $log = (Get-Content -LiteralPath "$diretorio/$nome.log" -Raw) -replace '\s+', ' '
+            $log = (Get-Content -LiteralPath "$diretorio/$nome.log" -Raw -Encoding utf8) -replace '\s+', ' '
             $caminhoNoLog = [regex]::Escape(("$caminho.tex" -replace '\s', ''))
             if ($log -notmatch 'Capitulo obrigatorio ausente' -or
                 ($log -replace '\s', '') -notmatch $caminhoNoLog) {
@@ -81,7 +82,7 @@ try {
             }
         }
         & lualatex -no-shell-escape -interaction=nonstopmode -jobname=inclusao-sem-halt "-output-directory=$diretorio" "$diretorio/obrigatorio-ausente.tex" > "$diretorio/sem-halt-saida.txt" 2>&1
-        Confirmar-FalhaEsperada $LASTEXITCODE (Get-Content "$diretorio/inclusao-sem-halt.log" -Raw) 'Capitulo obrigatorio ausente'
+        Confirmar-FalhaEsperada $LASTEXITCODE (Get-Content "$diretorio/inclusao-sem-halt.log" -Raw -Encoding utf8) 'Capitulo obrigatorio ausente'
         $detectada = $false
         try {
             & "$PSScriptRoot/verificar-perfis.ps1" -Documentos @("$diretorio/obrigatorio-ausente.tex") > "$diretorio/falha-verificador.txt" 2>&1

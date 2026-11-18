@@ -1,7 +1,9 @@
+#Requires -Version 7.0
 # Mede os PDFs com Poppler e Python padrao, sem bibliotecas adicionais.
 param([string]$Python = 'python3')
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/contratos-ci.ps1"
+$null = Confirmar-Python $Python
 Push-Location (Split-Path $PSScriptRoot -Parent)
 try {
     $saida = 'build/f05'

@@ -1,4 +1,17 @@
+#Requires -Version 7.0
 # Contratos comuns de selecao e resultados; nao compila nem altera o cadastro.
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
+function Confirmar-Python([string]$Python) {
+    $cmd = Get-Command $Python -ErrorAction SilentlyContinue
+    if (-not $cmd) { throw "Ferramenta obrigatoria ausente: $Python" }
+    $versao = (& $Python -c "import sys; assert sys.version_info >= (3, 8); print(sys.version.split()[0])" 2>&1 | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0 -or -not $versao) {
+        throw "Python 3.8+ funcional ausente para '$Python' (verifique atalhos WindowsApps ou passe -Python <caminho>)."
+    }
+    return $versao
+}
+
 function Confirmar-NomesBaseUnicos([string[]]$Documentos) {
     $nomes = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::OrdinalIgnoreCase)
     foreach ($documento in $Documentos) {
@@ -103,7 +116,7 @@ function Preparar-DiretoriosAuxiliares([string]$Documento, [string]$Diretorio) {
         if (-not $visitados.Add($fonte) -or -not (Test-Path -LiteralPath $fonte -PathType Leaf)) { continue }
         # Contrato: caminhos literais entre chaves, relativos a raiz de compilacao.
         # Nao interpreta macros TeX; campos dinamicos de include sao recusados.
-        $texto = (Get-Content -LiteralPath $fonte -Raw -Encoding utf8) -replace '(?m)(?<!\\)%.*$', ''
+        $texto = (Get-Content -LiteralPath $fonte -Raw -Encoding utf8) -replace '(?m)(?<!\\)((?:\\\\)*)%.*$', '$1'
         foreach ($inclusao in [regex]::Matches($texto, '\\(undfincludechapter|include|input|undfinputoptional)\s*\{([^{}]*)\}')) {
             $caminho = $inclusao.Groups[2].Value.Trim('"')
             if (-not $caminho.EndsWith('.tex')) { $caminho += '.tex' }
