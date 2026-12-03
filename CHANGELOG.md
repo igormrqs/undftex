@@ -12,6 +12,7 @@ O formato segue uma adaptação simples do Keep a Changelog, em português.
 - Hierarquia de seções, sumário, idioma brasileiro, âncoras, metadados e medição pré-textual revisados.
 - Referências com alinhamento à esquerda, datas brasileiras, destaque de títulos, volumes, dados complementares e campos bibliográficos preservados; modelo de dados ampliado para os tipos suportados.
 - Formatos específicos de títulos acadêmicos e relatórios preservam o destaque sem aspas herdadas; localização brasileira conserva a abreviação de preparação e os testes de volumes exigem `v.`.
+- Estilos dos três manuais declaram seus próprios nomes com o caminho de carregamento; o integrado usa o pacote compartilhado, eliminando avisos de identidade sem afrouxar o CI.
 - Citações `apud` preservam o vínculo com a obra consultada e aceitam localizadores textuais; busca de imagens considera os diretórios de `graphicspath`.
 - Perfis e revisão incorporados à `main`, com orientação de download atualizada. A integração não altera a versão lançada nem publica novos PDFs.
 
