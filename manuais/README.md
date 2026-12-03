@@ -25,7 +25,7 @@ Repita o comando até estabilizar o sumário e as referências internas. Para um
 parte independente, execute em `parte-i/` ou `parte-ii/` e substitua o nome da
 fonte. Os PDFs gerados não são versionados.
 
-O **Manual ESETI** é outro projeto, em `../../Manual-ESETI/`, a partir desta
-pasta. Ele tem fontes próprias e não recebe sincronização automática deste
+O **Manual ESETI** é outro projeto, mantido fora deste repositório.
+Ele tem fontes próprias e não recebe sincronização automática deste
 volume. As modalidades 1.3 e 1.4 seguem seu roteiro de relatório final;
 as exigências por curso continuam sujeitas a conferência institucional.

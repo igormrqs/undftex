@@ -18,8 +18,8 @@ A organização anterior, com uma cópia pública separada da monografia, foi
 substituída a pedido do responsável. O uso de `undftex-publico` foi encerrado;
 os links ativos passam a apontar para `undftex`. A exclusão remota do legado
 está pendente de conclusão pelo proprietário; a pasta ativa local foi retirada.
-Uma salvaguarda local do histórico e dos metadados foi preparada fora do produto, em
-`../arquivo/undftex-publico-encerramento-2026-10-30/` no workspace.
+Uma salvaguarda local do histórico e dos metadados foi preparada fora do produto,
+no arquivo histórico do workspace, identificada como `undftex-publico-encerramento-2026-10-30`.
 Não há sincronização entre dois repositórios a manter.
 
 A publicidade do código não declara aprovação institucional dos manuais

@@ -12,14 +12,13 @@ monografia. SBC e REIC não orientam esse perfil. Não foram
 importados arquivos, medidas gráficas, fontes ou estilos bibliográficos desses modelos.
 
 A cópia local do [PPC de Ciência da Computação, seção 11.2](https://universidade.df.gov.br/documents/9295213/40058982/PPC_Ciencia_da_Computacao-20-02-2025.pdf)
-admite artigo científico/tecnológico avaliado por banca. Ela foi conferida em
-`../referencias/institucionais/pesquisa-undf/Bacharelado/` porque o PDF do portal
+admite artigo científico/tecnológico avaliado por banca. Ela foi conferida no
+acervo institucional local, fora deste repositório, porque o PDF do portal
 não pôde ser recuperado pela ferramenta de pesquisa nesta sessão. A admissão da
 modalidade não estabelece, por si só, o leiaute de entrega. Confirmar a vigência e
 as exigências específicas com o curso antes de utilizar o perfil em versão final.
 
-A NBR 6022:2018, consultada na cópia local em
-`../referencias/normas-abnt/Opcionais/ABNT NBR 6022-2018.pdf`, trata de artigo em
+A NBR 6022:2018, consultada em cópia local fora deste repositório, trata de artigo em
 publicação periódica. Seus princípios de organização ajudam a definir o miolo;
 campos de submissão e aprovação para publicação não se confundem com aprovação
 pela banca. O perfil não se declara um modelo completo de submissão editorial.
@@ -172,8 +171,8 @@ e o [guia dos relatórios e do portfólio](relatorios-de-projetos.md).
 
 Além dos testes, comparar os PDFs de monografia antes e depois da alteração e
 conferir visualmente o artigo autônomo, a entrega institucional e o caso com
-abstract e complementos. A `main` permanece na base anterior, e as alterações de
-perfis continuam isoladas em `feature/perfis-tcc`.
+abstract e complementos. Os perfis desenvolvidos em `feature/perfis-tcc` foram
+integrados à `main` em 3 de dezembro de 2026, junto com a revisão 1.1.0.
 
 Na verificação de 14 de outubro de 2026, os quatro modelos e os casos opcionais
 compilaram com referências resolvidas. A comparação por SHA-256 do texto extraído
@@ -204,16 +203,16 @@ integrais não são redistribuídos com o perfil.
 
 A nova implementação é independente do pacote `undfarticle.sty` e não precisa do
 repositório separado para compilar. O levantamento de modalidades do projeto antigo
-também existe em `../referencias/levantamentos/manual-tcc-computacao/`; as orientações gerais de
+também foi preservado no acervo local de referências; as orientações gerais de
 artigo já estão no manual acadêmico deste repositório.
 
 O usuário confirmou que o projeto antigo nunca foi enviado ao GitHub: a retirada
 é apenas local. A implementação substitui a prova de conceito separada. A exclusão
 da pasta ativa deve ocorrer depois da validação, preservando seu histórico, alterações
-locais e material comparativo em um arquivo de salvaguarda em `../arquivo/`.
+locais e material comparativo em um arquivo de salvaguarda fora deste repositório.
 O arquivo preparado é `undf-article-tex-encerramento-2026-10-14.zip`; seus 119
 arquivos, incluindo `.git` e as três alterações locais pendentes, foram comparados
 por SHA-256 com a pasta original. Após o bloqueio da exclusão automatizada, o
 usuário removeu a pasta manualmente em 14 de outubro de 2026. A ausência da pasta
 ativa e a presença da salvaguarda foram verificadas. Registro de restauração em
-`../arquivo/undf-article-tex-encerramento.md`.
+`undf-article-tex-encerramento.md`, no arquivo histórico local do workspace.

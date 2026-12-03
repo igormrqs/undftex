@@ -20,7 +20,7 @@ existe, em `undftex/`, com `origin` apontando para
 1. Abra `artigo.tex` (autônomo) ou `tcc-artigo.tex` (entrega institucional) dentro da pasta `undftex/` no TeXstudio.
 2. Em Opções → Configurar TeXstudio, habilite a visualização das opções avançadas,
    procure SVN/GIT e selecione Git. Configure o executável Git se necessário.
-3. Abra o painel Git na barra lateral e confira a branch `feature/perfis-tcc`.
+3. Abra o painel Git na barra lateral e confira a branch `main`.
 4. Salve, compile e revise o diff. Selecione os arquivos pretendidos, escreva uma
    mensagem e faça commit; use push para publicar os commits da branch.
 5. Antes de incorporar trabalho remoto, consulte o status e faça fetch; faça pull

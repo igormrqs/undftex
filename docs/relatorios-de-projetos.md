@@ -131,8 +131,8 @@ Os PDFs e logs ficam em `build/perfis/`, sem versionamento.
 O Manual ESETI acompanha essa distinção na modalidade 1.1 e permanece um
 projeto local separado. A aprovação institucional e a conferência das fontes
 dos PPCs continuam pendentes. A implementação técnica não supre essa análise.
-Os modelos estão na branch pública `feature/perfis-tcc` do repositório único
-`undftex`. A integração à `main` permanece uma etapa futura.
+Os modelos estão na `main` do repositório único `undftex`, após a integração
+dos perfis e da revisão 1.1.0 em 3 de dezembro de 2026.
 
 
 ## Resultado da verificação local — 28/10/2026

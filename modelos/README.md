@@ -1,7 +1,7 @@
 # Escolha e edição dos modelos
 
 Compile sempre a entrada na raiz. Os números 1.1, 1.3 e 1.4 são modalidades
-do Manual ESETI, mantido separadamente em `../Manual-ESETI/`; não são versões.
+do Manual ESETI, mantido separadamente fora deste repositório; não são versões.
 
 | Finalidade | Para preencher | Exemplo preenchido |
 | --- | --- | --- |
@@ -85,4 +85,4 @@ Não compile `conteudo.tex` isoladamente. Os nomes das entradas de Projeto
 Aplicado foram preservados; agora produzem os registros parciais. A montagem
 anterior permanece no histórico Git. O protótipo antigo de planejamento
 `projeto-aplicado/` também permanece no histórico; foi substituído pelo 1.3.
-Os modelos seguem em desenvolvimento na branch `feature/perfis-tcc`.
+Os modelos atuais estão disponíveis na branch `main`.

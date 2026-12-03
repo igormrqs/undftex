@@ -10,14 +10,13 @@ Use:
 - `tcc-exemplo-undf.tex` para consultar um exemplo completo;
 - a pasta `exemplo/` para ver usos demonstrativos de nota de rodapé, citações, figuras, fluxogramas, tabelas, pseudocódigo, apêndices, anexos e elementos opcionais.
 
-Na branch de desenvolvimento, use `tcc-artigo.tex` para TCC em formato de artigo,
+Use `tcc-artigo.tex` para TCC em formato de artigo,
 `artigo.tex` para artigo autônomo, `relatorio-projeto-aplicado.tex` para
 o relatório parcial de cada projeto, `portfolio.tex` para o relatório final
 do conjunto de projetos (1.1), `relatorio-projeto.tex` para relatório final
 de projeto técnico/profissional (1.3) e `negocio-tecnologico.tex` para relatório
 final de modelo de negócio tecnológico (1.4). Cada entrada tem um exemplo
-preenchido identificado no índice. Esses modelos estão disponíveis na branch
-pública `feature/perfis-tcc`; a `main` conserva a base anterior.
+preenchido identificado no índice. Esses modelos estão disponíveis na `main`.
 
 As instruções seguintes sobre `capitulos/`, `obrigatorio/` e `opcional/` descrevem
 a monografia. Para artigo, edite `artigo/`; para os relatórios finais, edite
