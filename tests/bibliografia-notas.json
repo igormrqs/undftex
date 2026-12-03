@@ -40,10 +40,10 @@
     "id": "NF03",
     "caso": "Online sem nota preserva DOI, URL e acesso",
     "ordem": [
-      "3 de jun. de 2024",
+      "3 jun. 2024",
       "10.0000/nf03",
       "Disponível em: https://example.invalid/nf03",
-      "Acesso em: 31 de out. de 2026"
+      "Acesso em: 31 out. 2026"
     ],
     "contagens": {},
     "ausentes": [
@@ -113,7 +113,7 @@
       "2024",
       "Versão de trabalho consultada",
       "Disponível em: https://example.invalid/nf06",
-      "Acesso em: 31 de out. de 2026"
+      "Acesso em: 31 out. 2026"
     ],
     "contagens": {
       "Versão de trabalho consultada": 1

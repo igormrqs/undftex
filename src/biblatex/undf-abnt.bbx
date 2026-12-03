@@ -26,7 +26,7 @@
 % ----------------------------------------------------
 % A entrada pelo titulo nao muda os dados nem recebe destaque tipografico.
 \ExplSyntaxOn
-\clist_const:Nx \c_undf_articles_clist {\tl_to_str:n {a,as,o,os,um,uma,uns,umas,the,an}}
+\clist_const:Nx \c_undf_articles_clist {\tl_to_str:n {a,as,à,às,o,os,um,uma,uns,umas,the,an}}
 \cs_new_protected:Npn \undf_simple_entry_title:n #1
   {
     \clist_set_eq:NN \l_tmpa_clist \c_undf_articles_clist
@@ -53,17 +53,19 @@
          {\regex_match:nnTF {(?i)\A(?:The|An)\s} {#1}
             {#1}{\undf_simple_entry_title:n {#1}}}
          {\ifboolexpr{test {\iffieldequalstr{langid}{english}}
-             or test {\iffieldequalstr{langid}{portuguese}}}
+             or test {\iffieldequalstr{langid}{portuguese}}
+             or test {\iffieldequalstr{langid}{brazilian}}
+             or test {\iffieldequalstr{langid}{brazil}}}
             {\undf_simple_entry_title:n {#1}}{#1}}}
   }
 \cs_new_eq:NN \undf@entrytitle \undf_entry_title:n
 \ExplSyntaxOff
 \DeclareFieldFormat{undf:entrytitle}{\undf@entrytitle{#1}}
+% Destaque uniforme em italico nos titulos de obras com autoria (NBR 6023:2025, 6.2).
 \DeclareFieldFormat{title}{\ifnameundef{labelname}{#1}{\mkbibemph{#1}}}
 \DeclareFieldFormat[article,incollection,inbook]{title}{#1}
 \DeclareFieldFormat[article,incollection,inbook]{pages}{#1}
 \DeclareFieldFormat[misc]{pages}{#1}
-\DeclareFieldFormat[online,misc,report,thesis]{title}{#1}
 
 % ----------------------------------------------------
 % Formatação de URL sem espaçamento artificial
@@ -95,16 +97,14 @@
        \setlength{\parskip}{0pt}%
      }%
    \singlespacing
+   \raggedright
    \setlength{\parindent}{0pt}%
    \setlength{\parskip}{0pt}%
    \setlength{\leftskip}{0pt}%
-   \setlength{\rightskip}{0pt}%
-   \setlength{\parfillskip}{0pt plus 1fil}%
    \hangindent=0pt\relax
    \hangafter=1\relax
    \everypar{}%
    \emergencystretch=3em\relax
-   \fussy
   }
   {\endlist}
   {\item\relax}
@@ -119,13 +119,66 @@
   \renewcommand*{\mkbibnameprefix}[1]{\MakeUppercase{##1}}%
 }
 
+% Aplica SOBRENOME, Prenome tambem nos drivers herdados (misc, software, dataset, manual).
+\DeclareNameFormat{sortname}{%
+  \begingroup
+    \undf@upperbibnames
+    \ifuseprefix
+      {\usebibmacro{name:family-given}
+        {\namepartfamily}{\namepartgiven}{\namepartprefix}{\namepartsuffix}}
+      {\usebibmacro{name:family-given}
+        {\namepartfamily}{\namepartgiven}{\empty}{\namepartsuffix}}%
+    \usebibmacro{name:andothers}%
+  \endgroup
+}
+
+% Preserva publisher em misc/software/standard quando organization nao foi informada.
+\letbibmacro{undf:orig-orglocdate}{organization+location+date}
+\renewbibmacro*{organization+location+date}{%
+  \iflistundef{organization}
+    {\usebibmacro{publisher+location+date}}
+    {\usebibmacro{undf:orig-orglocdate}%
+     \iflistundef{publisher}{}{\newunit\newblock\printlist{publisher}}}%
+}
+
 % ----------------------------------------------------
-% Macros auxiliares da bibliografia
+% Macros auxiliares da bibliografia e localizacao ABNT
 % ----------------------------------------------------
 % Qualificadores sao fornecidos pelo autor (EDTF), nunca inferidos pelo estilo.
 \NewBibliographyString{coordinator,coordinators,bycoordinator}
+\newcommand*{\undf@abntbibextras}{%
+  \protected\def\mkbibdatelong##1##2##3{%
+    \iffieldundef{##3}
+      {}
+      {\stripzeros{\thefield{##3}}%
+       \iffieldundef{##2}{}{\nobreakspace}}%
+    \iffieldundef{##2}
+      {}
+      {\mkbibmonth{\thefield{##2}}%
+       \iffieldundef{##1}{}{\nobreakspace}}%
+    \iffieldbibstring{##1}
+      {\bibstring{\thefield{##1}}}
+      {\dateeraprintpre{##1}\stripzeros{\thefield{##1}}}}%
+  \savecommand\mkbibordedition
+  \def\mkbibordedition##1{\stripzeros{##1}\adddot}%
+}
+\DefineBibliographyExtras{brazilian}{\undf@abntbibextras}
+\DefineBibliographyExtras{portuguese}{\undf@abntbibextras}
+
+\DefineBibliographyStrings{brazilian}{%
+  andothers={\mkbibemph{et\addabbrvspace al\adddot}},
+  circa={\mkbibemph{ca\adddot}},
+  may={{maio}{maio}},
+  editors={ed\adddot},
+  organizers={org\adddot},
+  coordinator={coord\adddot},
+  coordinators={coord\adddot},
+  bycoordinator={coord\adddotspace por}%
+}
 \DefineBibliographyStrings{portuguese}{%
-  circa={ca\adddot},
+  andothers={\mkbibemph{et\addabbrvspace al\adddot}},
+  circa={\mkbibemph{ca\adddot}},
+  may={{maio}{maio}},
   editors={ed\adddot},
   organizers={org\adddot},
   coordinator={coord\adddot},
@@ -246,6 +299,7 @@
   \usebibmacro{undf:pubdate}%
 }
 
+\DeclareFieldFormat{volume}{v\adddot\space#1}
 \DeclareFieldFormat{undf:journalvolume}{v\adddot\space#1}
 \DeclareFieldFormat{undf:journalnumber}{n\adddot\space#1}
 \DeclareFieldFormat{undf:journalpages}{p\adddot\space#1}
@@ -253,6 +307,7 @@
   \begingroup
     \urlstyle{same}%
     \Urlmuskip=0mu\relax
+    \makeatletter\let\Url@ObeySp\Url@space\makeatother
     \nolinkurl{#1}%
   \endgroup}
 \newbibmacro*{undf:journalinfo}{%
@@ -312,12 +367,11 @@
     {\ifentrytype{online}
       {\PackageWarningNoLine{undf-biblatex}{URL ausente: \thefield{entrykey}. Informe o endereco consultado quando disponivel}}{}}%
     {%
-      \adddot\par
-      % O grupo de cada entrada limita o alinhamento a este bloco final.
-      \raggedright\noindent Disponível em:\space\printfield{url}%
+      \newunit\newblock
+      \printtext{Disponível em\addcolon\space}\printfield{url}%
       \iffieldundef{urlyear}
         {\PackageWarningNoLine{undf-biblatex}{Acesso ausente: \thefield{entrykey}. Informe a data real de consulta}}
-        {\adddot}%
+        {}%
     }%
   \iffieldundef{urlyear}
     {}
@@ -326,7 +380,8 @@
         {\PackageWarningNoLine{undf-biblatex}{Acesso sem URL: \thefield{entrykey}. Confira o endereco associado a data informada}}{}%
       \ifboolexpr{test {\iffieldundef{urlmonth}} or test {\iffieldundef{urlday}}}
         {\PackageWarningNoLine{undf-biblatex}{Acesso parcial: \thefield{entrykey}. Confira dia, mes e ano sem completar dados por suposicao}}{}%
-      \par\noindent Acesso em:\space
+      \newunit\newblock
+      \printtext{Acesso em\addcolon\space}%
       {\DeclareFieldFormat{urldate}{##1}\mkdaterangelong{url}}%
     }%
 }
@@ -388,16 +443,13 @@
   \usebibmacro{doi+eprint+url}%
 }
 
-\newbibmacro*{undf:legisource}{%
-  \printfield{journaltitle}%
-  \iflistundef{location}
-    {}
-    {\addcomma\space\printlist{location}}%
-  \setunit{\addcomma\space}%
-  \usebibmacro{undf:pubdate}[full]%
-  \iffieldundef{pages}
-    {}
-    {\addcomma\space p\adddot\space\printfield{pages}}%
+\newbibmacro*{undf:bookextras}{%
+  \newunit\newblock
+  \printfield{pagetotal}%
+  \newunit\newblock
+  \usebibmacro{series+number}%
+  \newunit\newblock
+  \iftoggle{bbx:isbn}{\printfield{isbn}}{}%
 }
 
 % ----------------------------------------------------
@@ -416,6 +468,7 @@
   \usebibmacro{undf:volume}%
   \newunit\newblock
   \usebibmacro{undf:imprenta}%
+  \usebibmacro{undf:bookextras}%
   \usebibmacro{undf:electronic}%
   \finentry
 }
@@ -433,6 +486,7 @@
   \usebibmacro{undf:volume}%
   \newunit\newblock
   \usebibmacro{undf:imprenta}%
+  \usebibmacro{undf:bookextras}%
   \usebibmacro{undf:electronic}%
   \finentry
 }
@@ -450,6 +504,7 @@
   \usebibmacro{undf:volume}%
   \newunit\newblock
   \usebibmacro{undf:imprenta}%
+  \usebibmacro{undf:bookextras}%
   \usebibmacro{undf:electronic}%
   \finentry
 }
@@ -467,6 +522,7 @@
   \usebibmacro{undf:volume}%
   \newunit\newblock
   \usebibmacro{undf:imprenta}%
+  \usebibmacro{undf:bookextras}%
   \usebibmacro{undf:electronic}%
   \finentry
 }
@@ -483,27 +539,35 @@
   \finentry
 }
 
+\newbibmacro*{undf:incontainer}{%
+  \ifboolexpr{not test {\ifnameundef{bookauthor}}
+    or not test {\ifnameundef{editor}}
+    or not test {\iffieldundef{booktitle}}
+    or not test {\iffieldundef{maintitle}}}
+    {\setunit{\adddot\space}%
+     \printtext{\mkbibemph{In}\addcolon\space}%
+     \usebibmacro{undf:containerauthor}%
+     \setunit{\adddot\space}%
+     \printtext{\renewcommand*{\subtitlepunct}{\addcolon\space}\usebibmacro{maintitle+booktitle}}%
+     \usebibmacro{undf:containereditor}}%
+    {}%
+}
+
 \DeclareBibliographyDriver{incollection}{%
   \usebibmacro{begentry}%
   \usebibmacro{undf:mainauthor}%
   \setunit{\adddot\space}%
   \usebibmacro{undf:title}%
   \newunit\newblock\usebibmacro{bytranslator}%
-  \setunit{\adddot\space}%
-  \printtext{In\addcolon\space}%
-  \usebibmacro{undf:containerauthor}%
-  \setunit{\adddot\space}%
-  \printtext{\renewcommand*{\subtitlepunct}{\addcolon\space}\usebibmacro{maintitle+booktitle}}%
-  \usebibmacro{undf:containereditor}%
+  \usebibmacro{undf:incontainer}%
   \newunit\newblock
   \usebibmacro{undf:edition}%
   \newunit\newblock
   \usebibmacro{undf:volume}%
   \newunit\newblock
   \usebibmacro{undf:imprenta}%
-  \iffieldundef{pages}
-    {}
-    {\addcomma\space p\adddot\space\printfield{pages}}%
+  \newunit\newblock
+  \printfield[undf:journalpages]{pages}%
   \usebibmacro{undf:electronic}%
   \finentry
 }
@@ -514,21 +578,15 @@
   \setunit{\adddot\space}%
   \usebibmacro{undf:title}%
   \newunit\newblock\usebibmacro{bytranslator}%
-  \setunit{\adddot\space}%
-  \printtext{In\addcolon\space}%
-  \usebibmacro{undf:containerauthor}%
-  \setunit{\adddot\space}%
-  \printtext{\renewcommand*{\subtitlepunct}{\addcolon\space}\usebibmacro{maintitle+booktitle}}%
-  \usebibmacro{undf:containereditor}%
+  \usebibmacro{undf:incontainer}%
   \newunit\newblock
   \usebibmacro{undf:edition}%
   \newunit\newblock
   \usebibmacro{undf:volume}%
   \newunit\newblock
   \usebibmacro{undf:imprenta}%
-  \iffieldundef{pages}
-    {}
-    {\addcomma\space p\adddot\space\printfield{pages}}%
+  \newunit\newblock
+  \printfield[undf:journalpages]{pages}%
   \usebibmacro{undf:electronic}%
   \finentry
 }
@@ -694,7 +752,9 @@
   \usebibmacro{undf:checklegislation}%
   {\undf@upperbibnames\printnames[undf:family-given]{author}}%
   \setunit{\adddot\space}%
-  \printfield[titlecase]{title}%
+  \iffieldundef{journaltitle}
+    {\printtext{\mkbibemph{\printfield[titlecase]{title}}}}
+    {\printfield[titlecase]{title}}%
   \setunit{\adddot\space}\printfield[titlecase]{subtitle}%
   \newunit\newblock\printfield{titleaddon}%
   \newunit\newblock
@@ -766,7 +826,7 @@
   \usebibmacro{begentry}\usebibmacro{undf:checkevent}%
   \usebibmacro{undf:mainauthor}\setunit{\adddot\space}\usebibmacro{undf:title}%
   \ifboolexpr{not test {\iffieldundef{eventtitle}} or not test {\iffieldundef{booktitle}}}
-    {\newunit\newblock\printtext{In\addcolon\space}\usebibmacro{undf:event}%
+    {\newunit\newblock\printtext{\mkbibemph{In}\addcolon\space}\usebibmacro{undf:event}%
      \newunit\newblock\usebibmacro{undf:proceedingstitle}{book}}{}%
   \usebibmacro{undf:eventpublication}%
   \newunit\newblock\printfield[undf:journalpages]{pages}%

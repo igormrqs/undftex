@@ -1,11 +1,37 @@
+% ----------------------------------------------------
+% Projeto: UnDF-TeX
+% Arquivo: undf-abnt.dbx
+%
+% Copyright (c) 2026
+% Universidade do Distrito Federal Professor Jorge Amaury Maia Nunes (UnDF)
+%
+% Este arquivo faz parte do projeto UnDF-TeX.
+% Licenciado sob a LaTeX Project Public License (LPPL),
+% versão 1.3c ou posterior.
+% ----------------------------------------------------
 % Duas datas academicas independentes; date/year continuam bibliograficos.
 % A extensao nativa do modelo de dados evita reutilizar origdate ou eventdate.
-\ProvidesFile{undf-abnt.dbx}[2026/11/01 UnDF academic dates]
-% Campos nativos de publicacao/suporte autorizados tambem para o periodico ABNT.
+\ProvidesFile{undf-abnt.dbx}[2026/11/18 v1.1.0 UnDF ABNT data model]
+
+\DeclareDatamodelEntrytypes{legislation}
+\DeclareDatamodelEntryfields[legislation]{
+  author,title,subtitle,titleaddon,edition,publisher,location,
+  journaltitle,journalsubtitle,series,volume,number,pages,pagetotal,
+  date,year,month,day,endyear,endmonth,endday,hour,minute,second,timezone,yeardivision,
+  url,urldate,urlyear,urlmonth,urlday,doi,eprint,eprinttype,eprintclass,
+  howpublished,note,addendum,pubstate,langid,shorttitle,sorttitle,sortkey,
+  shorthand,label,options,keywords,entrysubtype,xdata,crossref,xref}
+
+% Campos nativos exigidos ou suportados pela camada ABNT do projeto.
 \DeclareDatamodelEntryfields[periodical]{publisher,location,pagetotal,howpublished,organization}
+\DeclareDatamodelEntryfields[article]{location,howpublished}
+\DeclareDatamodelEntryfields[report,techreport]{publisher,howpublished}
+\DeclareDatamodelEntryfields[book,mvbook,collection,mvcollection,inbook,incollection,online,inproceedings,proceedings,patent]{howpublished}
+
 \DeclareDatamodelFields[type=field,datatype=date,skipout]{undfdepositdate,undfdefensedate}
 % Os componentes sao gerados pelo Biber; tambem precisam pertencer ao tipo.
-\DeclareDatamodelEntryfields[thesis]{
+\DeclareDatamodelEntryfields[thesis,mastersthesis,phdthesis]{
+  volume,howpublished,
   undfdepositdate,undfdeposityear,undfdepositendyear,
   undfdepositmonth,undfdepositendmonth,undfdepositday,undfdepositendday,
   undfdeposithour,undfdepositendhour,undfdepositminute,undfdepositendminute,

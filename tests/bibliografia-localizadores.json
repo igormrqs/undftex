@@ -8,7 +8,7 @@
       "Revista Horizonte: estudos interdisciplinares",
       "v. 4",
       "n. 2",
-      "jun. de 2024",
+      "jun. 2024",
       "10.0000/audit-v14"
     ],
     "ausentes": [
@@ -35,7 +35,7 @@
     },
     "padroes": [
       "(?<!p\\. )e\\s*2\\s*0\\s*2\\s*4\\s*1\\s*2\\s*3",
-      "n\\. 2,\\s*e\\s*2\\s*0\\s*2\\s*4\\s*1\\s*2\\s*3,\\s*jun\\. de 2024"
+      "n\\. 2,\\s*e\\s*2\\s*0\\s*2\\s*4\\s*1\\s*2\\s*3,\\s*jun\\. 2024"
     ]
   },
   {
@@ -369,7 +369,7 @@
       "Revista Sintética",
       "2024",
       "Disponível em:",
-      "Acesso em: 30 de out. de 2026"
+      "Acesso em: 30 out. 2026"
     ],
     "ausentes": [
       ".,",

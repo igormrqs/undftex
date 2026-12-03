@@ -3,7 +3,7 @@
     "id": "E201",
     "caso": "Periódico sem subtítulo mantém saída anterior",
     "ordem": [
-      "NUNES, Ana. Análise de cenários. Revista Horizonte, Brasília, v. 4, n. 2, p. 1–9, jun. de 2024."
+      "NUNES, Ana. Análise de cenários. Revista Horizonte, Brasília, v. 4, n. 2, p. 1–9, jun. 2024."
     ],
     "contagens": {
       "Revista Horizonte": 1
@@ -21,7 +21,7 @@
     "ordem": [
       "Análise de cenários. Revista Horizonte: estudos interdisciplinares, Brasília",
       "v. 4, n. 2, p. 1–9",
-      "jun. de 2024"
+      "jun. 2024"
     ],
     "contagens": {
       "Revista Horizonte": 1,
@@ -152,10 +152,10 @@
     "id": "E210",
     "caso": "DOI, URL, acesso e dados do artigo preservados",
     "ordem": [
-      "Revista Horizonte: pesquisa eletrônica, Brasília, v. 4, n. 2, p. 1–9, jun. de 2024",
+      "Revista Horizonte: pesquisa eletrônica, Brasília, v. 4, n. 2, p. 1–9, jun. 2024",
       "10.0000/audit-e210",
       "Disponível em: https://example.invalid/artigo/e210",
-      "Acesso em: 31 de out. de 2026"
+      "Acesso em: 31 out. 2026"
     ],
     "contagens": {
       "pesquisa eletrônica": 1,

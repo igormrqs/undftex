@@ -104,13 +104,13 @@
   \step[notfield=shorttitle,final]
   \step[fieldsource=langid,match=\regexp{\Aenglish\z},final]
   \step[fieldsource=title,notmatch=\regexp{[\\{}$^_~]},final]
-  \step[fieldsource=title,match=\regexp{(?i)\A((?:(?:the|a|an)\s+)?\S+)(?:\s+.*)?\z},final]
+  \step[fieldsource=title,match=\regexp{(?i)\A((?:(?:the|a|an)\s+)?[^\s,:;.]+)(?:[,:;.]|\s+.*)?\z},final]
   \step[fieldset=shorttitle,fieldvalue={$1}]
 }\map{
   \pernottype{proceedings}\pernottype{mvproceedings}
   \step[notfield=author,final]
   \step[notfield=shorttitle,final]
-  \step[fieldsource=langid,notmatch=\regexp{\A(?:english|portuguese)\z},final]
+  \step[fieldsource=langid,notmatch=\regexp{\A(?:english|portuguese|brazilian|brazil)\z},final]
   \step[fieldsource=title,final]
   \step[fieldset=shorttitle,origfieldval]
 }\map{
@@ -120,7 +120,7 @@
   \step[notfield=shorttitle,final]
   \step[fieldsource=title,notmatch=\regexp{[\\{}$^_~]},final]
   \step[fieldsource=title,notmatch=\regexp{(?i)\A(?:the|an)\s},final]
-  \step[fieldsource=title,match=\regexp{(?i)\A((?:(?:a|as|o|os|um|uma|uns|umas)\s+)?\S+)(?:\s+.*)?\z},final]
+  \step[fieldsource=title,match=\regexp{(?i)\A((?:(?:a|as|à|às|o|os|um|uma|uns|umas)\s+)?[^\s,:;.]+)(?:[,:;.]|\s+.*)?\z},final]
   \step[fieldset=shorttitle,fieldvalue={$1}]
 }\map{
   % Nas partes, o editor pertence ao recipiente e nao impede o rotulo por titulo.
@@ -131,7 +131,7 @@
   \step[notfield=shorttitle,final]
   \step[fieldsource=title,notmatch=\regexp{[\\{}$^_~]},final]
   \step[fieldsource=title,notmatch=\regexp{(?i)\A(?:the|an)\s},final]
-  \step[fieldsource=title,match=\regexp{(?i)\A((?:(?:a|as|o|os|um|uma|uns|umas)\s+)?\S+)(?:\s+.*)?\z},final]
+  \step[fieldsource=title,match=\regexp{(?i)\A((?:(?:a|as|à|às|o|os|um|uma|uns|umas)\s+)?[^\s,:;.]+)(?:[,:;.]|\s+.*)?\z},final]
   \step[fieldset=shorttitle,fieldvalue={$1}]
 }}}
 % Data de acesso e data da obra original nao substituem a publicacao da edicao citada.
@@ -141,7 +141,9 @@
   \ifboolexpr{test {\iffieldundef{labelnamesource}}
     and not test {\iffieldundef{langid}}
     and not test {\iffieldequalstr{langid}{english}}
-    and not test {\iffieldequalstr{langid}{portuguese}}}
+    and not test {\iffieldequalstr{langid}{portuguese}}
+    and not test {\iffieldequalstr{langid}{brazilian}}
+    and not test {\iffieldequalstr{langid}{brazil}}}
     {\PackageWarningNoLine{undf-biblatex}{Idioma sem abreviacao automatica: \thefield{entrykey}. Titulo completo preservado; confira shorttitle}}{}%
   \ifboolexpr{test {\iffieldundef{labelnamesource}}
     and not test {\ifentrytype{proceedings}}
@@ -202,7 +204,7 @@
 % Utilitário interno
 % ----------------------------------------------------
 \newcommand{\undf@ifblankbibTF}[3]{%
-  \ifstrempty{#1}{#2}{#3}%
+  \ifblank{#1}{#2}{#3}%
 }
 
 \newcommand{\undf@needcitationblockspace}{%
@@ -263,7 +265,7 @@
     \setlength{\listparindent}{0pt}%
     \setlength{\itemindent}{0pt}%
     \setlength{\parsep}{0pt}%
-    \setlength{\topsep}{0pt}%
+    \setlength{\topsep}{0.4\baselineskip}%
     \setlength{\partopsep}{0pt}%
   }%
   \item\footnotesize\singlespacing
@@ -273,6 +275,7 @@
     {\parencite{#2}}
     {\parencite[#1]{#2}}%
   \end{list}%
+  \csname @endpefalse\endcsname
 }
 {}
 
@@ -282,28 +285,28 @@
 \NewDocumentCommand{\apudbib}{O{} O{} m m}{%
   (%
   \begingroup\undf@apudoriginaltrue
-  \ifstrempty{#1}
+  \ifblank{#1}
     {\undf@citeidentity{#3}, \undf@citelabeldate{#3}}
     {\undf@citeidentity{#3}, \undf@citelabeldate{#3}, #1}%
   \endgroup
-  \space apud\space
-  \ifstrempty{#2}
-    {\undf@citeidentity{#4}, \undf@citelabeldate{#4}}
-    {\undf@citeidentity{#4}, \undf@citelabeldate{#4}, #2}%
+  \space\mkbibemph{apud}\space
+  \ifblank{#2}
+    {\undf@citeconsultedidentity{#4}, \undf@citeconsulteddate{#4}}
+    {\undf@citeconsultedidentity{#4}, \undf@citeconsulteddate{#4}, #2}%
   )%
 }
 
 \NewDocumentCommand{\apudbibonline}{O{} O{} m m}{%
   \begingroup\undf@apudoriginaltrue
   \undf@citeidentity{#3} (%
-  \ifstrempty{#1}
+  \ifblank{#1}
     {\undf@citelabeldate{#3}}
     {\undf@citelabeldate{#3}, #1}%
   \endgroup
-  \space apud\space
-  \ifstrempty{#2}
-    {\undf@citeidentity{#4}, \undf@citelabeldate{#4}}
-    {\undf@citeidentity{#4}, \undf@citelabeldate{#4}, #2}%
+  \space\mkbibemph{apud}\space
+  \ifblank{#2}
+    {\undf@citeconsultedidentity{#4}, \undf@citeconsulteddate{#4}}
+    {\undf@citeconsultedidentity{#4}, \undf@citeconsulteddate{#4}, #2}%
   )%
 }
 

@@ -91,18 +91,45 @@
   {\multicitedelim}
   {\usebibmacro{postnote}}
 
+% Para a obra efetivamente consultada, preserva hiperlink para a referencia.
+\DeclareCiteCommand{\undf@citeconsultedidentity}
+  {\usebibmacro{prenote}}
+  {\printtext[bibhyperref]{%
+     \ifnameundef{labelname}
+       {\iffieldundef{label}
+         {\printfield[undf:citetitle]{labeltitle}}
+         {\printfield{label}}}
+       {\ifciteindex{\indexnames{labelname}}{}\printnames{labelname}}}}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+
+\DeclareCiteCommand{\undf@citeconsulteddate}
+  {\boolfalse{citetracker}\boolfalse{pagetracker}\usebibmacro{prenote}}
+  {\printtext[bibhyperref]{\printlabeldateextra}}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \undf@apudpostnote #1
+  {
+    \regex_match:nnTF { \A [0-9ivxlcdmIVXLCDM\s,\-–—]+ \Z } {#1}
+      { p.\space #1 }
+      { #1 }
+  }
+\ExplSyntaxOff
+
 \NewDocumentCommand{\textapud}{ m m O{} m O{} }{%
   #1\space(#2%
-  \ifstrempty{#3}{}{,\space p.\space #3}%
-  \space apud\space \undf@citeidentity{#4},\space \undf@citelabeldate{#4}%
-  \ifstrempty{#5}{}{,\space p.\space #5}%
+  \ifblank{#3}{}{,\space\undf@apudpostnote{#3}}%
+  \space\mkbibemph{apud}\space \undf@citeconsultedidentity{#4},\space \undf@citeconsulteddate{#4}%
+  \ifblank{#5}{}{,\space\undf@apudpostnote{#5}}%
   )%
 }
 
 \NewDocumentCommand{\parenciteapud}{ m m O{} m O{} }{%
   (#1,\space #2%
-  \ifstrempty{#3}{}{,\space p.\space #3}%
-  \space apud\space \undf@citeidentity{#4},\space \undf@citelabeldate{#4}%
-  \ifstrempty{#5}{}{,\space p.\space #5}%
+  \ifblank{#3}{}{,\space\undf@apudpostnote{#3}}%
+  \space\mkbibemph{apud}\space \undf@citeconsultedidentity{#4},\space \undf@citeconsulteddate{#4}%
+  \ifblank{#5}{}{,\space\undf@apudpostnote{#5}}%
   )%
 }

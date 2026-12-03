@@ -14,7 +14,7 @@
       "Anônimo"
     ],
     "padroes": [
-      "Documento P01\\. Revista P01, Brasília, v\\. 2, n\\. 1, p\\. 10–20, 29 de out\\. de 2024\\."
+      "Documento P01\\. Revista P01, Brasília, v\\. 2, n\\. 1, p\\. 10–20, 29 out\\. 2024\\."
     ],
     "avisosAusentes": [
       "Essencial ausente: P01",
@@ -120,7 +120,7 @@
       "Anônimo"
     ],
     "padroes": [
-      "Revista P06, Brasília, v\\. 2, n\\. 1, 29 de out\\."
+      "Revista P06, Brasília, v\\. 2, n\\. 1, 29 out\\."
     ],
     "avisosAusentes": [
       "Essencial ausente: P06"
@@ -141,7 +141,7 @@
       "Anônimo"
     ],
     "padroes": [
-      "Revista P07, Brasília, 29 de out\\."
+      "Revista P07, Brasília, 29 out\\."
     ],
     "avisosAusentes": [
       "Essencial ausente: P07"
@@ -260,7 +260,7 @@
     ],
     "padroes": [
       "s\\.? ?d\\.",
-      "Acesso em: 3 de fev\\. de 2039"
+      "Acesso em: 3 fev\\. 2039"
     ],
     "chamadaAusentes": [
       "2039",

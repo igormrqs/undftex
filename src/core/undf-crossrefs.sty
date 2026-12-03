@@ -35,10 +35,20 @@
     \directlua{
       undf_image_warnings_seen = undf_image_warnings_seen or {}
       local raw = "\luaescapestring{#1}"
-      local candidates = { raw }
-      if not raw:match("\%.[A-Za-z0-9]+$") then
-        for _, ext in ipairs({ ".pdf", ".png", ".jpg", ".jpeg" }) do
-          table.insert(candidates, raw .. ext)
+      local gpath = "\luaescapestring{\csname Ginput@path\endcsname}"
+      local prefixes = { "" }
+      local lbrace, rbrace = string.char(123), string.char(125)
+      for dir in gpath:gmatch(lbrace .. "([^" .. rbrace .. "]+)" .. rbrace) do
+        table.insert(prefixes, dir)
+      end
+      local exts = { "" }
+      if not raw:match("[.][A-Za-z0-9]+$") then
+        exts = { "", ".pdf", ".png", ".jpg", ".jpeg" }
+      end
+      local candidates = {}
+      for _, pre in ipairs(prefixes) do
+        for _, ext in ipairs(exts) do
+          table.insert(candidates, pre .. raw .. ext)
         end
       end
       local resolved, file = nil, nil
