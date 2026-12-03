@@ -11,6 +11,7 @@ O formato segue uma adaptação simples do Keep a Changelog, em português.
 - Scripts com PowerShell 7, UTF-8 e validação de Python funcional; finais de linha e verificações de organização e infraestrutura explícitos.
 - Hierarquia de seções, sumário, idioma brasileiro, âncoras, metadados e medição pré-textual revisados.
 - Referências com alinhamento à esquerda, datas brasileiras, destaque de títulos, volumes, dados complementares e campos bibliográficos preservados; modelo de dados ampliado para os tipos suportados.
+- Formatos específicos de títulos acadêmicos e relatórios preservam o destaque sem aspas herdadas; localização brasileira conserva a abreviação de preparação e os testes de volumes exigem `v.`.
 - Citações `apud` preservam o vínculo com a obra consultada e aceitam localizadores textuais; busca de imagens considera os diretórios de `graphicspath`.
 - Perfis e revisão incorporados à `main`, com orientação de download atualizada. A integração não altera a versão lançada nem publica novos PDFs.
 

@@ -66,6 +66,7 @@
 \DeclareFieldFormat[article,incollection,inbook]{title}{#1}
 \DeclareFieldFormat[article,incollection,inbook]{pages}{#1}
 \DeclareFieldFormat[misc]{pages}{#1}
+\DeclareFieldFormat[online,misc,report,thesis]{title}{\ifnameundef{labelname}{#1}{\mkbibemph{#1}}}
 
 % ----------------------------------------------------
 % Formatação de URL sem espaçamento artificial
@@ -167,6 +168,7 @@
 
 \DefineBibliographyStrings{brazilian}{%
   andothers={\mkbibemph{et\addabbrvspace al\adddot}},
+  inpreparation={{em prepara\c{c}\~ao}{em prep\adddot}},
   circa={\mkbibemph{ca\adddot}},
   may={{maio}{maio}},
   editors={ed\adddot},
@@ -177,6 +179,7 @@
 }
 \DefineBibliographyStrings{portuguese}{%
   andothers={\mkbibemph{et\addabbrvspace al\adddot}},
+  inpreparation={{em prepara\c{c}\~ao}{em prep\adddot}},
   circa={\mkbibemph{ca\adddot}},
   may={{maio}{maio}},
   editors={ed\adddot},
