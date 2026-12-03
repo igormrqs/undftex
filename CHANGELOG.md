@@ -6,6 +6,11 @@ O formato segue uma adaptação simples do Keep a Changelog, em português.
 
 ## [Não lançado]
 
+### Adicionado — preparação para Overleaf
+
+- Gerador de ZIP de uso a partir das fontes do último commit, com os 14 modelos e exemplos, licenças, instruções e identificação de origem.
+- Guia de importação, configuração e compartilhamento por link de visualização, com orientação de cópia e acesso pelo README.
+
 ### Corrigido — revisão 1.1.0 e integração à main
 
 - Scripts com PowerShell 7, UTF-8 e validação de Python funcional; finais de linha e verificações de organização e infraestrutura explícitos.

@@ -112,7 +112,24 @@ lualatex -output-directory=build/perfis tcc.tex
 lualatex -output-directory=build/perfis tcc.tex
 ```
 
-No Overleaf, o arquivo `.latexmkrc` é lido automaticamente; basta definir o compilador do projeto como LuaLaTeX em Menu > Settings > Compiler.
+## Usar e compartilhar no Overleaf
+
+Gere o pacote de uso, com os 14 modelos e exemplos e sem testes ou saídas de compilação:
+
+```powershell
+pwsh -NoProfile -File ./scripts/preparar-overleaf.ps1
+```
+
+Em [Overleaf > New Project > Upload Project](https://www.overleaf.com/project),
+importe `build/overleaf/undftex-overleaf.zip`. Configure **LuaLaTeX** e escolha
+`tcc.tex` como **Main document** para a monografia. Para as outras modalidades,
+selecione a entrada correspondente da raiz. A configuração `.latexmkrc` está
+incluída no pacote.
+
+Para disponibilizar o projeto como modelo, confira sua compilação e compartilhe
+o **View Link** de **Share > Link sharing**. Cada pessoa deve usar **Copy Project**
+para editar sua própria cópia. Veja o [guia de preparação, configuração e
+compartilhamento](docs/overleaf.md).
 
 ## Perfis de TCC em desenvolvimento
 

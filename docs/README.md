@@ -4,6 +4,7 @@
 
 - [Escolha do modelo e arquivos para edição](../modelos/README.md).
 - [Guia de uso](guia-de-uso.md).
+- [Preparação e compartilhamento do projeto-modelo no Overleaf](overleaf.md).
 - [Manuais acadêmico, técnico e integrado](../manuais/README.md).
 - [Integração TeXstudio–GitHub](texstudio-github.md).
 - [Adaptação para Google Docs](../docx-google-docs/GUIA_USO_GOOGLE_DOCS.md).
